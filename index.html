@@ -2063,6 +2063,187 @@
       .collage-side { box-shadow: 5px 5px 0 var(--sun); }
       .step::before { font-size: 48px; }
     }
+    /* ---------- Team ---------- */
+
+    .team-section { padding-top: 0; }
+
+    .team-card {
+      display: grid;
+      grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+      gap: 56px;
+      align-items: center;
+      padding: 48px;
+      border: 2px solid var(--ink);
+      border-radius: 36px;
+      background: #fff;
+      box-shadow: 10px 10px 0 var(--ink);
+    }
+
+    .team-photo {
+      position: relative;
+      margin: 0;
+      justify-self: center;
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .team-photo::before {
+      content: "";
+      position: absolute;
+      inset: -14px -14px 14px 14px;
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      background: var(--sun);
+    }
+
+    .team-photo .ring {
+      position: relative;
+      aspect-ratio: 1;
+      overflow: hidden;
+      border: 3px solid var(--ink);
+      border-radius: 50%;
+      background: #7d6656;
+    }
+
+    .team-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.03);
+    }
+
+    .team-photo .sticker {
+      position: absolute;
+      right: -6px;
+      bottom: 22px;
+      padding: 10px 16px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: var(--rose);
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 4px 4px 0 var(--ink);
+      transform: rotate(-6deg);
+    }
+
+    .team-name {
+      margin-bottom: 8px;
+      font-family: var(--font-display);
+      font-size: clamp(30px, 3.6vw, 44px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .team-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .team-tags span {
+      padding: 6px 12px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: var(--mint-soft);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .team-tags span:first-child { background: var(--sun); }
+
+    .team-bio {
+      margin-bottom: 26px;
+      color: var(--muted);
+      font-size: 16.5px;
+      line-height: 1.75;
+    }
+
+    .team-roles h4 {
+      margin: 0 0 12px;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .team-roles ul {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .team-roles li {
+      padding: 12px 14px 12px 16px;
+      border: 2px solid var(--ink);
+      border-left-width: 6px;
+      border-radius: 14px;
+      background: var(--sand);
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .team-roles li:nth-child(4n+1) { border-left-color: var(--rose); }
+    .team-roles li:nth-child(4n+2) { border-left-color: var(--sun); }
+    .team-roles li:nth-child(4n+3) { border-left-color: var(--mint); }
+    .team-roles li:nth-child(4n+4) { border-left-color: var(--grape); }
+
+    .team-roles li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+    .team-roles li strong { display: block; color: var(--ink); font-size: 14.5px; }
+
+    @media (max-width: 960px) {
+      .team-card { grid-template-columns: 1fr; gap: 40px; padding: 36px; }
+      .team-photo { max-width: 300px; }
+    }
+
+    @media (max-width: 640px) {
+      .team-card { padding: 26px 20px; border-radius: 28px; box-shadow: 6px 6px 0 var(--ink); }
+      .team-photo { max-width: 240px; }
+      .team-roles ul { grid-template-columns: 1fr; }
+      .team-roles li:last-child:nth-child(odd) { grid-column: auto; }
+    }
+    .team-list { display: grid; gap: 44px; }
+    .team-card.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 380px); box-shadow: 10px 10px 0 var(--rose); }
+    .team-card.flip .team-photo { order: 2; }
+    .team-card.flip .team-photo::before { background: var(--mint); inset: -14px 14px 14px -14px; }
+    .team-card.flip .team-photo .sticker { right: auto; left: -6px; background: var(--grape); transform: rotate(6deg); }
+    .team-card.flip .ring { background: #fff; }
+
+    .team-title {
+      margin: -2px 0 14px;
+      color: var(--rose);
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: .02em;
+    }
+
+    @media (max-width: 960px) {
+      .team-card.flip { grid-template-columns: 1fr; }
+      .team-card.flip .team-photo { order: 0; }
+    }
+    @media (max-width: 640px) {
+      .team-card.flip { box-shadow: 6px 6px 0 var(--rose); }
+    }
+    .team-card.alt { box-shadow: 10px 10px 0 var(--grape); }
+    .team-card.alt .team-photo::before { background: var(--rose-soft); }
+    .team-card.alt .team-photo .sticker { background: var(--ink); color: var(--sun); }
+    @media (max-width: 640px) { .team-card.alt { box-shadow: 6px 6px 0 var(--grape); } }
+    .team-card.sun { box-shadow: 10px 10px 0 var(--sun); }
+    .team-card.sun .team-photo::before { background: var(--grape); }
+    .team-card.sun .team-photo .sticker { background: var(--mint); color: var(--ink); }
+    .team-roles h4 + ul + h4 { margin-top: 20px; }
+    .team-hobbies { margin: 18px 0 0; color: var(--muted); font-size: 14px; }
+    .team-hobbies strong { color: var(--ink); }
+    @media (max-width: 640px) { .team-card.sun { box-shadow: 6px 6px 0 var(--sun); } }
   </style>
   <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -2091,6 +2272,7 @@
       <nav class="main-nav" id="publicNav" aria-label="Main navigation">
         <a href="#about">About</a>
         <a href="#services">Programs</a>
+        <a href="#team">Team</a>
         <a href="#community">Community</a>
         <a href="#contact">Contact</a>
         <div class="nav-actions">
@@ -2309,6 +2491,173 @@
       </div>
     </section>
 
+    <!-- TEAM -->
+    <section class="container section team-section" id="team">
+      <div class="intro reveal">
+        <p class="eyebrow">Meet Our Team</p>
+        <h2>The people behind <em>the mission.</em></h2>
+        <p>Leaders who bring experience, passion and community roots to every family we serve.</p>
+      </div>
+
+      <div class="team-list">
+      <article class="team-card reveal">
+        <figure class="team-photo">
+          <div class="ring">
+            <img src="team-yamikani.jpg" alt="Portrait of Yamikani, smiling, in a red blazer and patterned tie" width="640" height="640" loading="lazy">
+          </div>
+          <span class="sticker">8+ years</span>
+        </figure>
+
+        <div>
+          <h3 class="team-name">Yamikani</h3>
+          <div class="team-tags">
+            <span>Youth Advocate</span>
+            <span>Health Rights</span>
+            <span>Entrepreneur</span>
+          </div>
+
+          <p class="team-bio">
+            A passionate youth advocate, Yamikani has 8 years of experience amplifying youth voices in
+            democratic and leadership spaces, alongside his active involvement in advocating for young
+            people’s health rights and youth empowerment. He is the founder of the youth-led organization
+            Bright Minds of Today, and is not only a committed youth leader but also an entrepreneur.
+          </p>
+
+          <div class="team-roles">
+            <h4>Leadership experience</h4>
+            <ul>
+              <li><strong>Immediate Past Chairperson</strong>National Youth Network of Malawi, Ministry of Youth &amp; Sports</li>
+              <li><strong>Immediate Past Advocacy Officer</strong>AfriYAN Eastern &amp; Southern Africa</li>
+              <li><strong>Africa Representative</strong>Generation Democracy Global Advisory Board, International Republican Institute</li>
+              <li><strong>Chairperson</strong>Blantyre City Council Youth Network</li>
+              <li><strong>Founder</strong>Bright Minds of Today</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="team-card flip reveal">
+        <figure class="team-photo">
+          <div class="ring">
+            <img src="team-kondwani.jpg" alt="Portrait of Kondwani Magombo in a white shirt and red tie" width="640" height="640" loading="lazy">
+          </div>
+          <span class="sticker">10+ years</span>
+        </figure>
+
+        <div>
+          <h3 class="team-name">Kondwani Magombo</h3>
+          <p class="team-title">Fundraising &amp; Development Coordinator</p>
+          <div class="team-tags">
+            <span>Certified Educator</span>
+            <span>Nonprofit Strategist</span>
+            <span>Fundraising</span>
+          </div>
+
+          <p class="team-bio">
+            Kondwani Doane Magombo is a certified educator, leader and seasoned nonprofit strategist with a
+            heart for service. His 10+ year career spans business strategy, organizational development,
+            program management, fundraising and executive leadership. Guided by a deep commitment to faith and
+            ethical leadership, his strategic initiatives have made a significant impact in the communities
+            he has served — driven by a passion for improved livelihoods and a more just and equitable world.
+          </p>
+
+          <div class="team-roles">
+            <h4>Experience &amp; recognition</h4>
+            <ul>
+              <li><strong>Leadership roles</strong>iRise Talks Malawi, Ukhondo Project and Logos Institute</li>
+              <li><strong>Community Solutions Program Fellow</strong>A fellowship of the U.S. Department of State</li>
+              <li><strong>Bachelor’s Degree in Education (Honors)</strong>Certified educator</li>
+              <li><strong>Postgraduate Diploma in Applied Ethics</strong>Creighton University</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="team-card alt reveal">
+        <figure class="team-photo">
+          <div class="ring">
+            <img src="team-masauko.jpg" alt="Portrait of Masauko Mayembe in a light blue blazer and black shirt" width="640" height="640" loading="lazy">
+          </div>
+          <span class="sticker">13+ years</span>
+        </figure>
+
+        <div>
+          <h3 class="team-name">Masauko Mayembe</h3>
+          <p class="team-title">Chief Financial Officer (CFO)</p>
+          <div class="team-tags">
+            <span>Finance &amp; Grants</span>
+            <span>Program Development</span>
+            <span>Stakeholder Engagement</span>
+          </div>
+
+          <p class="team-bio">
+            Masauko Mayembe is a seasoned Finance &amp; Grants Management Specialist with over 13 years of
+            experience in portfolio planning and program development. He is known for creating engaging,
+            impactful award programs that recognize excellence and celebrate achievement, with a proven track
+            record of managing budgets, securing sponsorships and increasing program participation. He is
+            passionate about recognizing talent and creating meaningful experiences for award recipients.
+          </p>
+
+          <div class="team-roles">
+            <h4>Expertise &amp; education</h4>
+            <ul>
+              <li><strong>Master of Business Administration</strong>MBA</li>
+              <li><strong>Bachelor’s Degree</strong>Applied Accounting, Auditing &amp; Information Systems</li>
+              <li><strong>Finance &amp; grants management</strong>Budgets, sponsorships and payroll management</li>
+              <li><strong>Program leadership</strong>Project management, stakeholder engagement and communication</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="team-card flip sun reveal">
+        <figure class="team-photo">
+          <div class="ring">
+            <img src="team-boniface.jpg" alt="Portrait of Boniface Khumunye in glasses, a dark suit and tie" width="640" height="640" loading="lazy">
+          </div>
+          <span class="sticker">15+ years</span>
+        </figure>
+
+        <div>
+          <h3 class="team-name">Boniface Khumunye</h3>
+          <p class="team-title">Accountant / Administrator</p>
+          <div class="team-tags">
+            <span>Financial Strategy</span>
+            <span>Risk Management</span>
+            <span>Client Relations</span>
+          </div>
+
+          <p class="team-bio">
+            Boniface Khumunye is a results-driven banking professional with over 15 years of experience in
+            banking operations, portfolio management and regulatory compliance. He brings proven expertise in
+            credit risk evaluation, financial forecasting and investment advisory, and is adept at optimizing
+            financial performance, fostering client relationships and streamlining processes. Ethical and
+            civic-minded, he is a dedicated leader who guides and motivates people toward a common goal.
+          </p>
+
+          <div class="team-roles">
+            <h4>Career</h4>
+            <ul>
+              <li><strong>Executive Banker &amp; Relationship Manager</strong>Standard Bank — specialized in Politically Exposed Persons (PEPs)</li>
+              <li><strong>Risk Mitigation Officer</strong>Standard Bank</li>
+              <li><strong>Credit Collateral Specialist</strong>Standard Bank</li>
+              <li><strong>Systems Analyst Consultant</strong>Interconsult Ltd</li>
+            </ul>
+            <h4>Achievements &amp; education</h4>
+            <ul>
+              <li><strong>Mark of Excellence Award</strong>Standard Bank Malawi, earned through Net Promoter Score for customer retention and service</li>
+              <li><strong>FINACLE core banking rollout</strong>Supervised the loan recovery modules’ implementation with zero run errors</li>
+              <li><strong>Bachelor’s Degree</strong>Applied Accounting</li>
+              <li><strong>Advanced Diploma</strong>Business Information Systems</li>
+            </ul>
+          </div>
+
+          <p class="team-hobbies"><strong>Outside work:</strong> debate clubs, reading and writing, music, sightseeing and hiking.</p>
+        </div>
+      </article>
+      </div>
+    </section>
+
     <!-- COMMUNITY GALLERY -->
     <section class="container section" id="community" style="padding-top:0">
       <div class="community-heading">
@@ -2472,6 +2821,7 @@
           <ul>
             <li><a href="#about">About us</a></li>
             <li><a href="#services">Programs</a></li>
+            <li><a href="#team">Our team</a></li>
             <li><a href="#community">Community</a></li>
             <li><a href="#donate">Donate</a></li>
           </ul>
