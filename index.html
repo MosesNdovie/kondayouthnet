@@ -3,265 +3,459 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Konda YouthNet and Family Health — community-centered health access, education and family support in Federal Way, Washington State.">
+  <meta name="theme-color" content="#0e3a38">
+  <meta property="og:title" content="Konda YouthNet and Family Health">
+  <meta property="og:description" content="Accessible community healthcare for all — children, youth, women, men and seniors in Washington State.">
+  <meta property="og:image" content="konda-4.jpeg">
+  <link rel="icon" href="konda-1.jpeg">
+  <title>Konda YouthNet and Family Health · Accessible Community Healthcare For All</title>
 
-  <meta name="description"
-        content="Konda YouthNet and Family Health — community-centered health, education and family support in Washington State.">
-
-  <title>Konda YouthNet and Family Health</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --green: #173f36;
-      --teal: #26765b;
-      --lime: #e9edc2;
-      --cream: #f7f8f4;
-      --ink: #243e35;
-      --muted: #62736b;
-      --border: #dce5de;
+      /* Brand palette drawn from the Konda logo */
+      --ink: #0e3a38;
+      --ink-2: #14504c;
+      --mint: #9fe2d6;
+      --mint-soft: #dff5f0;
+      --rose: #b4565f;
+      --rose-soft: #f6e3e2;
+      --sand: #faf7f2;
+      --paper: #ffffff;
+      --text: #1d3634;
+      --muted: #5d716e;
+      --border: #e3e9e6;
+
+      /* legacy tokens used by the staff demo */
+      --green: var(--ink);
+      --teal: var(--ink-2);
+      --lime: var(--mint);
+      --cream: var(--sand);
+
+      --radius-sm: 10px;
+      --radius: 18px;
+      --radius-lg: 28px;
+      --shadow-sm: 0 1px 2px rgb(14 58 56 / .06), 0 2px 8px rgb(14 58 56 / .05);
+      --shadow: 0 10px 30px -10px rgb(14 58 56 / .18), 0 2px 6px rgb(14 58 56 / .05);
+      --shadow-lg: 0 30px 60px -20px rgb(14 58 56 / .35);
+      --ease: cubic-bezier(.2, .7, .2, 1);
+
+      --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --font-display: "Fraunces", Georgia, "Times New Roman", serif;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 110px;
+      scroll-padding-top: 100px;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
       margin: 0;
-      background: var(--cream);
-      color: var(--ink);
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.7;
+      background: var(--sand);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
 
-    [hidden] {
-      display: none !important;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button,
-    input,
-    select,
-    textarea {
-      font: inherit;
-    }
-
-    button {
-      cursor: pointer;
-    }
-
-    img {
-      display: block;
-      max-width: 100%;
-    }
-
-    h1,
-    h2,
-    h3 {
-      margin-top: 0;
-      line-height: 1.15;
-    }
-
-    p {
-      margin-top: 0;
-    }
+    [hidden] { display: none !important; }
+    #publicMain { overflow-x: clip; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    img { display: block; max-width: 100%; }
+    h1, h2, h3 { margin-top: 0; line-height: 1.1; color: var(--ink); }
+    p { margin-top: 0; }
 
     h2 {
-      margin-bottom: 20px;
-      font-size: clamp(30px, 4vw, 50px);
-      letter-spacing: -1.5px;
+      margin-bottom: 18px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(32px, 4.4vw, 54px);
+      letter-spacing: -0.02em;
     }
 
+    h2 em, h1 em {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--rose);
+    }
+
+    ::selection { background: var(--mint); color: var(--ink); }
+
     :focus-visible {
-      outline: 3px solid #be973f;
-      outline-offset: 4px;
+      outline: 3px solid var(--rose);
+      outline-offset: 3px;
+      border-radius: 6px;
     }
 
     .container {
-      width: min(1200px, calc(100% - 40px));
+      width: min(1220px, calc(100% - 48px));
       margin-inline: auto;
     }
 
     .eyebrow {
-      margin-bottom: 16px;
-      color: var(--teal);
-      font-size: 12px;
-      font-weight: bold;
-      letter-spacing: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: var(--ink-2);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: .14em;
       text-transform: uppercase;
     }
 
-    .muted {
-      color: var(--muted);
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+      opacity: .6;
     }
 
+    .muted { color: var(--muted); }
+
+    /* ---------- Buttons ---------- */
+
     .button {
+      position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 44px;
-      padding: 14px 22px;
+      gap: 8px;
+      min-height: 46px;
+      padding: 12px 22px;
       border: 1px solid var(--border);
-      border-radius: 3px;
-      background: white;
-      color: var(--green);
-      font-size: 14px;
-      font-weight: bold;
-      line-height: 1.4;
+      border-radius: 999px;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.3;
       text-align: center;
+      transition: transform .25s var(--ease), background-color .25s, color .25s, box-shadow .25s, border-color .25s;
     }
 
     .button:hover {
-      background: var(--lime);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+      background: var(--mint-soft);
     }
+
+    .button:active { transform: translateY(0); }
+
+    .button .arrow { transition: transform .25s var(--ease); }
+    .button:hover .arrow { transform: translateX(3px); }
 
     .button-primary {
-      background: var(--green);
-      border-color: var(--green);
-      color: white;
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
     }
+    .button-primary:hover { background: var(--ink-2); color: #fff; }
 
-    .button-primary:hover {
-      background: #28614f;
+    .button-lime, .button-mint {
+      background: var(--mint);
+      border-color: var(--mint);
+      color: var(--ink);
     }
+    .button-lime:hover, .button-mint:hover { background: #fff; border-color: #fff; }
 
-    .button-lime {
-      background: var(--lime);
-      border-color: var(--lime);
-      color: var(--green);
+    .button-rose {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: #fff;
     }
-
-    .button-lime:hover {
-      background: white;
-    }
+    .button-rose:hover { background: #9c4650; color: #fff; }
 
     .button-outline {
       background: transparent;
-      color: white;
-      border-color: #ffffff70;
+      color: var(--ink);
+      border-color: rgb(14 58 56 / .25);
     }
+    .button-outline:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
 
-    .button-outline:hover {
-      background: white;
-      color: var(--green);
+    .button-ghost-light {
+      background: rgb(255 255 255 / .06);
+      color: #fff;
+      border-color: rgb(255 255 255 / .3);
     }
+    .button-ghost-light:hover { background: #fff; color: var(--ink); }
 
     .skip-link {
       position: absolute;
       top: -80px;
       left: 12px;
-      z-index: 100;
-      padding: 12px;
-      background: white;
+      z-index: 200;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+    .skip-link:focus { top: 12px; }
+
+    /* ---------- Scroll progress ---------- */
+
+    .progress {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 60;
+      height: 3px;
+      background: linear-gradient(90deg, var(--mint), var(--rose));
+      transform-origin: 0 50%;
+      transform: scaleX(0);
     }
 
-    .skip-link:focus {
-      top: 12px;
-    }
-
-    /* HEADER */
+    /* ---------- Header ---------- */
 
     .site-header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: white;
-      border-bottom: 1px solid var(--border);
+      z-index: 50;
+      padding-top: 14px;
+      transition: padding .3s var(--ease);
     }
 
     .header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 92px;
       gap: 20px;
-      padding-block: 14px;
+      padding: 10px 12px 10px 14px;
+      border: 1px solid rgb(255 255 255 / .6);
+      border-radius: 999px;
+      background: rgb(255 255 255 / .72);
+      backdrop-filter: saturate(160%) blur(16px);
+      -webkit-backdrop-filter: saturate(160%) blur(16px);
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow .3s, background-color .3s;
+    }
+
+    .site-header.is-scrolled { padding-top: 8px; }
+    .site-header.is-scrolled .header-inner {
+      background: rgb(255 255 255 / .9);
+      box-shadow: var(--shadow);
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 12px;
+      min-width: 0;
     }
 
     .logo {
-      width: 60px;
-      height: 60px;
+      width: 46px;
+      height: 46px;
       flex-shrink: 0;
-      object-fit: contain;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: 50% 32%;
+      box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--mint);
     }
 
     .brand strong {
       display: block;
-      font-size: 20px;
-      line-height: 1.3;
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--ink);
     }
 
     .brand small {
       display: block;
       color: var(--muted);
-      font-size: 9px;
-      letter-spacing: 1.5px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .16em;
     }
 
     .main-nav {
       display: flex;
       align-items: center;
-      gap: 23px;
-      font-size: 13px;
-      font-weight: bold;
+      gap: 4px;
+      font-size: 14px;
+      font-weight: 500;
     }
 
-    .main-nav a:hover {
-      color: var(--teal);
+    .main-nav > a:not(.button) {
+      position: relative;
+      padding: 8px 14px;
+      border-radius: 999px;
+      color: var(--text);
+      transition: background-color .2s, color .2s;
     }
+
+    .main-nav > a:not(.button):hover { background: var(--mint-soft); }
+    .main-nav > a.is-active { background: var(--ink); color: #fff; }
+
+    .nav-actions {
+      display: flex;
+      gap: 8px;
+      margin-left: 10px;
+    }
+
+    .nav-actions .button { min-height: 42px; padding: 10px 18px; font-size: 14px; }
 
     .menu-toggle {
       display: none;
-      padding: 10px 14px;
-      background: white;
-      color: var(--green);
-      border: 1px solid var(--border);
-      border-radius: 3px;
+      width: 46px;
+      height: 46px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      place-items: center;
     }
 
-    /* HERO */
+    .menu-toggle span {
+      position: relative;
+      display: block;
+      width: 18px;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+      transition: background-color .2s;
+    }
+
+    .menu-toggle span::before,
+    .menu-toggle span::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 18px;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+      transition: transform .3s var(--ease);
+    }
+
+    .menu-toggle span::before { transform: translateY(-6px); }
+    .menu-toggle span::after { transform: translateY(6px); }
+    .menu-toggle[aria-expanded="true"] span { background: transparent; }
+    .menu-toggle[aria-expanded="true"] span::before { transform: rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] span::after { transform: rotate(-45deg); }
+
+    /* ---------- Hero ---------- */
 
     .hero {
+      position: relative;
+      padding-block: 70px 90px;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: .55;
+      animation: float 18s ease-in-out infinite;
+    }
+
+    .blob-1 { width: 520px; height: 520px; top: -160px; right: -120px; background: var(--mint); }
+    .blob-2 { width: 380px; height: 380px; bottom: -140px; left: -120px; background: var(--rose-soft); animation-delay: -6s; }
+    .blob-3 { width: 260px; height: 260px; top: 40%; left: 45%; background: #cdeee8; animation-delay: -12s; opacity: .4; }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -20px) scale(1.05); }
+      66% { transform: translate(-20px, 25px) scale(.96); }
+    }
+
+    .hero-grid {
       display: grid;
-      grid-template-columns: 1.1fr 1fr;
+      grid-template-columns: 1.05fr 1fr;
       align-items: center;
-      gap: 45px;
-      margin-top: 24px;
-      padding: 65px 40px;
-      background: var(--green);
-      color: white;
+      gap: 60px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 26px;
+      padding: 6px 14px 6px 6px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgb(255 255 255 / .8);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pill b {
+      white-space: nowrap;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: .04em;
     }
 
     .hero h1 {
       margin-bottom: 26px;
-      font-size: clamp(42px, 5.5vw, 72px);
-      line-height: 1.04;
-      letter-spacing: -2.5px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(44px, 6.4vw, 84px);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
     }
 
-    .hero h1 span,
-    .hero .eyebrow {
-      color: var(--lime);
+    .hero h1 .underline {
+      position: relative;
+      white-space: nowrap;
     }
+
+    .hero h1 .underline svg {
+      position: absolute;
+      left: 0;
+      bottom: -.12em;
+      width: 100%;
+      height: .32em;
+      overflow: visible;
+    }
+
+    .hero h1 .underline path {
+      fill: none;
+      stroke: var(--mint);
+      stroke-width: 9;
+      stroke-linecap: round;
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: draw 1.3s .5s var(--ease) forwards;
+    }
+
+    @keyframes draw { to { stroke-dashoffset: 0; } }
 
     .hero-copy {
-      margin-bottom: 28px;
-      color: #dce9e1;
-      font-size: 17px;
-      line-height: 1.85;
+      max-width: 540px;
+      margin-bottom: 34px;
+      color: var(--muted);
+      font-size: 18.5px;
+      line-height: 1.7;
     }
 
     .actions {
@@ -270,114 +464,336 @@
       gap: 12px;
     }
 
-    .hero-picture img {
-      width: 100%;
-      height: 370px;
-      object-fit: contain;
-      background: #234c40;
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 26px;
+      margin-top: 44px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
     }
 
-    .hero-caption {
-      margin-top: 20px;
-      padding-left: 17px;
-      border-left: 3px solid var(--lime);
-      color: #e7eee7;
-      font-size: 15px;
-    }
-
-    /* MISSION STRIP */
-
-    .mission-strip {
-      background: var(--lime);
-      padding: 27px 30px;
-    }
-
-    .mission-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    .mission-grid strong {
-      display: block;
-      margin-bottom: 5px;
-      font-size: 19px;
-    }
-
-    .mission-grid span {
-      font-size: 13px;
-      color: #4c6045;
-    }
-
-    /* SECTIONS */
-
-    .section {
-      padding-block: 80px;
-    }
-
-    .intro {
-      max-width: 760px;
-      margin-bottom: 36px;
-    }
-
-    .intro p:last-child {
+    .hero-meta a,
+    .hero-meta div {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
       color: var(--muted);
-      font-size: 17px;
     }
 
-    .about-grid {
+    .hero-meta strong {
+      display: block;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .icon-dot {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 22px;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: var(--mint-soft);
+      color: var(--ink);
+    }
+
+    .icon-dot svg { width: 20px; height: 20px; }
+
+    /* hero collage */
+
+    .collage {
+      position: relative;
+      aspect-ratio: 1 / 1.02;
+    }
+
+    .collage-main,
+    .collage-side {
+      position: absolute;
+      margin: 0;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      background: var(--mint-soft);
+    }
+
+    .collage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1.2s var(--ease);
+    }
+
+    .collage figure:hover img { transform: scale(1.04); }
+
+    .collage-main { inset: 0 0 18% 14%; }
+    .collage-main img { object-position: 30% 40%; }
+
+    .collage-side {
+      left: 0;
+      bottom: 0;
+      width: 46%;
+      aspect-ratio: 4 / 3;
+      border: 6px solid var(--sand);
+    }
+
+    .chip {
+      position: absolute;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px 12px 12px;
+      border-radius: 16px;
+      background: rgb(255 255 255 / .92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.35;
+      animation: bob 6s ease-in-out infinite;
+    }
+
+    .chip strong { display: block; color: var(--ink); font-size: 14px; }
+    .chip-1 { top: 8%; left: 2%; }
+    .chip-2 { right: -10px; bottom: 26%; animation-delay: -3s; }
+
+    .chip .icon-dot { width: 38px; height: 38px; border-radius: 10px; }
+    .chip-2 .icon-dot { background: var(--rose-soft); color: var(--rose); }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* ---------- Marquee ---------- */
+
+    .marquee {
+      position: relative;
+      overflow: hidden;
+      padding-block: 22px;
+      background: var(--ink);
+      color: #fff;
+      transform: rotate(-1.2deg);
+      margin-inline: -20px;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 0;
+      animation: scroll 38s linear infinite;
+    }
+
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+
+    .marquee span {
+      display: inline-flex;
+      align-items: center;
+      gap: 28px;
+      padding-right: 28px;
+      font-family: var(--font-display);
+      font-size: clamp(20px, 2.4vw, 28px);
+      font-style: italic;
+      white-space: nowrap;
+    }
+
+    .marquee span::after {
+      content: "";
+      width: 12px;
+      height: 12px;
+      background: var(--mint);
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px rgb(159 226 214 / .25);
+    }
+
+    @keyframes scroll { to { transform: translateX(-50%); } }
+
+    /* ---------- Sections ---------- */
+
+    .section { padding-block: 110px; }
+
+    .intro { max-width: 720px; margin-bottom: 52px; }
+    .intro p:last-child { color: var(--muted); font-size: 18px; }
+    .intro.center { margin-inline: auto; text-align: center; }
+    .intro.center .eyebrow::after {
+      content: "";
+      width: 22px;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+      opacity: .6;
     }
 
     .card {
       padding: 32px;
-      background: white;
+      background: var(--paper);
       border: 1px solid var(--border);
-      border-radius: 3px;
+      border-radius: var(--radius);
     }
 
     .card h3 {
-      font-size: 24px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 25px;
+      letter-spacing: -0.01em;
     }
 
     .card p {
       margin-bottom: 0;
       color: var(--muted);
-      font-size: 15px;
-      line-height: 1.85;
+      font-size: 15.5px;
+      line-height: 1.75;
     }
 
     .card-number {
       display: block;
-      margin-bottom: 32px;
-      color: var(--teal);
-      font-size: 11px;
-      font-weight: bold;
-      letter-spacing: 1px;
+      margin-bottom: 18px;
+      color: var(--rose);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .14em;
     }
+
+    /* About */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-visual figure {
+      margin: 0;
+      overflow: hidden;
+      border-radius: 200px 200px var(--radius-lg) var(--radius-lg);
+      aspect-ratio: 4 / 5;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .about-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 55% 50%;
+    }
+
+    .about-badge {
+      position: absolute;
+      right: -24px;
+      bottom: 40px;
+      display: grid;
+      place-items: center;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: var(--rose);
+      color: #fff;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 17px;
+      line-height: 1.2;
+      box-shadow: var(--shadow-lg);
+      padding: 18px;
+    }
+
+    .about-badge svg {
+      position: absolute;
+      inset: 8px;
+      width: calc(100% - 16px);
+      height: calc(100% - 16px);
+      animation: spin 24s linear infinite;
+    }
+
+    .about-badge text {
+      fill: rgb(255 255 255 / .75);
+      font-family: var(--font-body);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 2.6px;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .mv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 32px;
+    }
+
+    .mv-grid .card { padding: 28px; }
+    .mv-grid .card h3 { font-size: 21px; }
 
     .values {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 25px;
+      margin-top: 26px;
     }
 
     .values span {
-      padding: 9px 15px;
-      background: var(--lime);
-      border-radius: 3px;
-      font-size: 12px;
-      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      transition: background-color .2s, border-color .2s;
     }
 
-    /* PROGRAMS */
+    .values span:hover { background: var(--mint-soft); border-color: var(--mint); }
+
+    .values span::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--rose);
+    }
+
+    /* Who we serve */
+
+    .serve {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-top: 70px;
+    }
+
+    .serve div {
+      padding: 24px 18px;
+      border-radius: var(--radius);
+      background: var(--mint-soft);
+      text-align: center;
+      transition: transform .3s var(--ease), background-color .3s;
+    }
+
+    .serve div:hover { transform: translateY(-4px); background: var(--mint); }
+
+    .serve svg { width: 30px; height: 30px; margin: 0 auto 10px; color: var(--ink); }
+    .serve strong { display: block; color: var(--ink); font-size: 15.5px; }
+    .serve small { color: var(--muted); font-size: 13px; }
+
+    /* Programs (bento) */
 
     .program-section {
-      background: #edf0e8;
-      border-block: 1px solid var(--border);
+      position: relative;
+      background: var(--paper);
+      border-radius: 48px;
+      margin-inline: 12px;
     }
 
     .program-grid {
@@ -386,276 +802,651 @@
       gap: 20px;
     }
 
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 20px;
+    }
+
     .program-card {
-      transition: transform .2s ease, box-shadow .2s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 34px;
+      background: var(--sand);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      transition: transform .4s var(--ease), box-shadow .4s var(--ease), border-color .3s;
+      isolation: isolate;
+    }
+
+    .program-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 0%), rgb(159 226 214 / .45), transparent 60%);
+      opacity: 0;
+      transition: opacity .4s;
     }
 
     .program-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 14px 30px #173f3610;
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--mint);
     }
+
+    .program-card:hover::before { opacity: 1; }
+
+    .program-card:nth-child(1) { grid-column: span 4; }
+    .program-card:nth-child(2) { grid-column: span 2; }
+    .program-card:nth-child(3) { grid-column: span 2; }
+    .program-card:nth-child(4) { grid-column: span 4; }
+
+    .program-card.featured {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+
+    .program-card.featured h3 { color: #fff; }
+    .program-card.featured p { color: #cfe3df; }
+    .program-card.featured .card-number { color: var(--mint); }
+    .program-card.featured .program-icon { background: rgb(159 226 214 / .15); color: var(--mint); }
+    .program-card.featured .program-link { color: var(--mint); }
+    .program-card.featured::before {
+      background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 0%), rgb(159 226 214 / .18), transparent 60%);
+    }
+
+    .program-icon {
+      display: grid;
+      place-items: center;
+      width: 56px;
+      height: 56px;
+      margin-bottom: 26px;
+      border-radius: 16px;
+      background: var(--mint-soft);
+      color: var(--ink);
+    }
+
+    .program-icon svg { width: 28px; height: 28px; }
+
+    .program-card h3 { font-family: var(--font-display); font-weight: 600; font-size: 27px; letter-spacing: -0.01em; }
+    .program-card p { max-width: 560px; }
 
     .program-link {
-      display: inline-block;
-      margin-top: 25px;
-      color: var(--teal);
-      font-size: 14px;
-      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 26px;
+      color: var(--rose);
+      font-size: 14.5px;
+      font-weight: 600;
     }
 
-    /* COMMUNITY GALLERY */
+    .program-link span { transition: transform .25s var(--ease); }
+    .program-link:hover span { transform: translate(3px, -3px); }
+
+    /* Steps */
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      counter-reset: step;
+      position: relative;
+    }
+
+    .step {
+      position: relative;
+      padding: 34px 30px;
+      border-radius: var(--radius-lg);
+      background: var(--paper);
+      border: 1px solid var(--border);
+    }
+
+    .step::before {
+      counter-increment: step;
+      content: "0" counter(step);
+      display: block;
+      margin-bottom: 22px;
+      font-family: var(--font-display);
+      font-size: 54px;
+      font-style: italic;
+      line-height: 1;
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--rose);
+    }
+
+    .step h3 {
+      font-family: var(--font-display);
+      font-size: 23px;
+      font-weight: 600;
+    }
+
+    .step p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+    /* ---------- Gallery ---------- */
 
     .community-heading {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       gap: 35px;
-      margin-bottom: 30px;
+      margin-bottom: 44px;
     }
+
+    .community-heading .intro { margin-bottom: 0; }
 
     .community-description {
-      max-width: 330px;
+      max-width: 340px;
       margin: 0;
       color: var(--muted);
-    }
-
-    .photo-dropdown {
-      border: 1px solid var(--border);
-      border-radius: 3px;
-      background: white;
-    }
-
-    .photo-dropdown summary {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 25px 28px;
-      cursor: pointer;
-      list-style: none;
-    }
-
-    .photo-dropdown summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .dropdown-label strong,
-    .dropdown-label small {
-      display: block;
-    }
-
-    .dropdown-label small {
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: normal;
-    }
-
-    .dropdown-arrow {
-      font-size: 26px;
-    }
-
-    .photo-dropdown[open] .dropdown-arrow {
-      transform: rotate(180deg);
     }
 
     .gallery {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: 150px;
       gap: 16px;
-      padding: 0 24px 24px;
     }
 
-    .gallery figure {
-      margin: 0;
-      min-width: 0;
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 3px;
-      overflow: hidden;
-    }
-
-    .gallery a {
+    .gallery button {
+      position: relative;
       display: block;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      border-radius: var(--radius);
+      background: var(--mint-soft);
+      cursor: zoom-in;
     }
 
     .gallery img {
       width: 100%;
-      height: 200px;
-      object-fit: contain;
-      background: #e7eee6;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .8s var(--ease), filter .5s;
     }
 
-    .photo-overlay {
-      display: block;
-      padding: 8px 12px;
-      background: var(--green);
-      color: white;
-      font-size: 12px;
+    .gallery button:hover img { transform: scale(1.06); }
+
+    .gallery .caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 50px 20px 18px;
+      background: linear-gradient(to top, rgb(14 58 56 / .8), transparent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 15px;
+      text-align: left;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity .35s, transform .35s var(--ease);
     }
 
-    .gallery figcaption {
-      padding: 14px 12px;
-      font-size: 12px;
-      color: var(--muted);
+    .gallery .caption i {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--ink);
+      font-style: normal;
     }
 
-    /* DONATIONS */
+    .gallery button:hover .caption,
+    .gallery button:focus-visible .caption { opacity: 1; transform: none; }
+
+    .g1 { grid-column: span 5; grid-row: span 4; }
+    .g2 { grid-column: span 7; grid-row: span 2; }
+    .g3 { grid-column: span 3; grid-row: span 2; }
+    .g4 { grid-column: span 4; grid-row: span 2; }
+    .g1 img { object-position: 40% 60%; }
+    .g3 img { object-position: 50% 70%; }
+
+    /* lightbox */
+
+    .lightbox {
+      width: 100vw;
+      height: 100vh;
+      max-width: 100vw;
+      max-height: 100vh;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      overflow: hidden;
+    }
+
+    .lightbox::backdrop {
+      background: rgb(8 30 29 / .92);
+      backdrop-filter: blur(6px);
+    }
+
+    .lightbox[open] {
+      display: grid;
+      place-items: center;
+      animation: fade .3s var(--ease);
+    }
+
+    @keyframes fade { from { opacity: 0; } }
+
+    .lightbox figure {
+      margin: 0;
+      display: grid;
+      justify-items: center;
+      gap: 14px;
+    }
+
+    .lightbox img {
+      max-width: min(92vw, 1100px);
+      max-height: 80vh;
+      border-radius: 14px;
+      box-shadow: 0 40px 80px rgb(0 0 0 / .5);
+    }
+
+    .lightbox figcaption { color: #d6e9e5; font-size: 14px; }
+
+    .lb-btn {
+      position: fixed;
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      border: 1px solid rgb(255 255 255 / .25);
+      border-radius: 50%;
+      background: rgb(255 255 255 / .08);
+      color: #fff;
+      font-size: 22px;
+      transition: background-color .2s;
+    }
+
+    .lb-btn:hover { background: rgb(255 255 255 / .2); }
+    .lb-close { top: 22px; right: 22px; }
+    .lb-prev { left: 22px; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 22px; top: 50%; transform: translateY(-50%); }
+
+    /* ---------- Donate ---------- */
 
     .donation-section {
-      background: var(--green);
-      color: white;
+      position: relative;
+      overflow: hidden;
+      margin-inline: 12px;
+      border-radius: 48px;
+      background: var(--ink);
+      color: #fff;
     }
 
-    .donation-section .eyebrow,
-    .donation-section .card-number {
-      color: var(--lime);
+    .donation-section::before,
+    .donation-section::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
     }
 
-    .donation-section .intro p,
-    .donation-section .card p {
-      color: #dce9e1;
+    .donation-section::before {
+      width: 600px;
+      height: 600px;
+      top: -300px;
+      right: -200px;
+      background: radial-gradient(circle, rgb(159 226 214 / .22), transparent 65%);
+    }
+
+    .donation-section::after {
+      width: 500px;
+      height: 500px;
+      bottom: -260px;
+      left: -160px;
+      background: radial-gradient(circle, rgb(180 86 95 / .25), transparent 65%);
+    }
+
+    .donation-section .container { position: relative; z-index: 1; }
+
+    .donation-section h2 { color: #fff; }
+    .donation-section .eyebrow { color: var(--mint); }
+    .donation-section .intro p:last-child { color: #c7ddd9; }
+
+    .donate-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
     }
 
     .donation-section .card {
-      background: #ffffff08;
-      border-color: #ffffff35;
+      display: flex;
+      flex-direction: column;
+      padding: 34px;
+      background: rgb(255 255 255 / .05);
+      border-color: rgb(255 255 255 / .14);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(4px);
+      transition: background-color .3s, transform .4s var(--ease), border-color .3s;
     }
 
-    .donation-section .button {
-      margin-top: 24px;
+    .donation-section .card:hover {
+      background: rgb(255 255 255 / .09);
+      border-color: rgb(159 226 214 / .5);
+      transform: translateY(-5px);
     }
 
-    /* CONTACT */
+    .donation-section .card h3 { color: #fff; }
+    .donation-section .card p { color: #c7ddd9; }
+    .donation-section .card-number { color: var(--mint); }
+    .donation-section .card .button { margin-top: auto; align-self: flex-start; }
+    .donation-section .card p { margin-bottom: 28px; }
 
-    .contact-panel {
+    .donation-section .program-icon { background: rgb(159 226 214 / .14); color: var(--mint); }
+
+    /* ---------- Contact ---------- */
+
+    .contact-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-      padding: 44px;
-      background: var(--green);
-      color: white;
-      border-radius: 3px;
+      grid-template-columns: .95fr 1.05fr;
+      gap: 28px;
+      align-items: stretch;
     }
 
-    .contact-panel .eyebrow {
-      color: var(--lime);
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
 
-    .contact-panel p {
-      color: #d5e7de;
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 22px;
+      border-radius: var(--radius);
+      background: var(--paper);
+      border: 1px solid var(--border);
+      transition: border-color .2s, transform .3s var(--ease);
     }
 
-    .contact-details a {
-      text-decoration: underline;
-      text-underline-offset: 4px;
+    a.contact-item:hover { border-color: var(--mint); transform: translateX(4px); }
+
+    .contact-item strong { display: block; color: var(--ink); font-size: 15px; }
+    .contact-item span,
+    .contact-item address {
+      color: var(--muted);
+      font-size: 15px;
+      font-style: normal;
       overflow-wrap: anywhere;
     }
 
-    .contact-details address {
-      font-style: normal;
-      color: #d5e7de;
+    .map {
+      flex: 1;
+      min-height: 220px;
+      overflow: hidden;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--mint-soft);
     }
 
-    .contact-details p {
-      margin-bottom: 20px;
+    .map iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 220px;
+      border: 0;
+      filter: saturate(.7) hue-rotate(-10deg);
     }
+
+    .contact-form {
+      padding: 40px;
+      border-radius: var(--radius-lg);
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .contact-form h3 {
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 600;
+    }
+
+    .contact-form > p { color: #c7ddd9; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 26px;
+    }
+
+    .form-grid .full { grid-column: 1 / -1; }
+
+    .float-field {
+      position: relative;
+    }
+
+    .float-field input,
+    .float-field select,
+    .float-field textarea {
+      width: 100%;
+      padding: 24px 16px 10px;
+      border: 1px solid rgb(255 255 255 / .18);
+      border-radius: 14px;
+      background: rgb(255 255 255 / .06);
+      color: #fff;
+      font-size: 15px;
+      transition: border-color .2s, background-color .2s;
+    }
+
+    .float-field select { appearance: none; -webkit-appearance: none; }
+    .float-field select option { color: var(--ink); }
+
+    .float-field textarea { min-height: 130px; resize: vertical; }
+
+    .float-field input:focus,
+    .float-field select:focus,
+    .float-field textarea:focus {
+      outline: none;
+      border-color: var(--mint);
+      background: rgb(255 255 255 / .1);
+    }
+
+    .float-field label {
+      position: absolute;
+      top: 17px;
+      left: 17px;
+      color: #a9c7c2;
+      font-size: 15px;
+      pointer-events: none;
+      transition: transform .2s var(--ease), font-size .2s, color .2s;
+      transform-origin: 0 0;
+    }
+
+    .float-field input:focus + label,
+    .float-field input:not(:placeholder-shown) + label,
+    .float-field textarea:focus + label,
+    .float-field textarea:not(:placeholder-shown) + label,
+    .float-field select + label {
+      transform: translateY(-10px);
+      font-size: 11.5px;
+      color: var(--mint);
+      letter-spacing: .04em;
+    }
+
+    .form-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    .form-foot small { color: #a9c7c2; font-size: 12.5px; max-width: 300px; }
+    .form-status { margin: 14px 0 0; color: var(--mint); font-size: 14px; min-height: 1em; }
+
+    /* staff demo teaser */
 
     .system-panel {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 25px;
-      margin-top: 24px;
-      background: #edf0e8;
+      margin-top: 28px;
+      padding: 30px 34px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(120deg, var(--mint-soft), var(--rose-soft));
+      border: 0;
     }
 
-    .system-panel p {
-      max-width: 700px;
-    }
+    .system-panel h3 { margin-bottom: 6px; font-size: 22px; }
+    .system-panel p { max-width: 700px; }
+    .system-panel .button { flex-shrink: 0; }
 
-    .system-panel .button {
-      flex-shrink: 0;
-    }
-
-    /* FOOTER */
+    /* ---------- Footer ---------- */
 
     .site-footer {
-      background: var(--green);
-      color: #dce9e1;
-      padding-block: 32px;
-      font-size: 12px;
+      margin-top: 0;
+      padding-block: 70px 30px;
+      background: #0a2c2a;
+      color: #b9d2ce;
+      font-size: 14.5px;
     }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 46px;
+      border-bottom: 1px solid rgb(255 255 255 / .1);
+    }
+
+    .footer-grid h4 {
+      margin: 0 0 16px;
+      color: #fff;
+      font-size: 13px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .footer-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .footer-grid a:hover { color: var(--mint); }
+
+    .footer-brand .brand strong { color: #fff; }
+    .footer-brand .brand small { color: #8fb0ab; }
+    .footer-brand p { margin-top: 18px; max-width: 320px; }
 
     .footer-inner {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 30px;
+      padding-top: 26px;
+      font-size: 13px;
+      color: #8fb0ab;
     }
 
-    /* STAFF DEMO */
+    .to-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 40;
+      display: grid;
+      place-items: center;
+      width: 50px;
+      height: 50px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--rose);
+      color: #fff;
+      font-size: 20px;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+      transition: opacity .3s, transform .3s var(--ease), background-color .2s;
+    }
+
+    .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+    .to-top:hover { background: #9c4650; }
+
+    /* ---------- Reveal animations ---------- */
+
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .9s var(--ease), transform .9s var(--ease);
+      transition-delay: var(--d, 0s);
+    }
+
+    .js .reveal.in { opacity: 1; transform: none; }
+
+    .hero .reveal-load {
+      animation: rise 1s var(--ease) both;
+      animation-delay: var(--d, 0s);
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(26px); }
+    }
+
+    /* =========================================================
+       STAFF DEMO (restyled; markup & behavior unchanged)
+       ========================================================= */
 
     .workspace {
       display: flex;
       min-height: 100vh;
+      background: var(--sand);
     }
 
     .sidebar {
-      width: 235px;
+      width: 260px;
       flex-shrink: 0;
       padding: 24px 16px;
-      color: white;
-      background: var(--green);
+      color: #fff;
+      background: var(--ink);
     }
 
-    .sidebar .logo {
-      width: 42px;
-      height: 42px;
-    }
-
-    .sidebar .brand strong {
-      font-size: 15px;
-    }
-
-    .sidebar .brand small {
-      color: #c1d7cb;
-    }
+    .sidebar .logo { width: 40px; height: 40px; box-shadow: none; }
+    .sidebar .brand strong { color: #fff; font-size: 16px; }
+    .sidebar .brand small { color: #9fc4be; }
 
     .demo-label {
-      margin: 25px 10px 12px;
-      color: #b7decc;
-      font-size: 10px;
-      letter-spacing: 2px;
+      margin: 28px 10px 12px;
+      color: #8fb7b1;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: .16em;
     }
 
-    .module-nav {
-      display: grid;
-      gap: 4px;
-    }
+    .module-nav { display: grid; gap: 2px; }
 
     .module-nav button {
-      padding: 9px 12px;
+      padding: 10px 14px;
       border: 0;
-      border-radius: 4px;
+      border-radius: 10px;
       text-align: left;
-      color: #dce9e2;
+      color: #d7e8e5;
       background: transparent;
-      font-size: 13px;
+      font-size: 13.5px;
+      transition: background-color .15s, color .15s;
     }
 
-    .module-nav button:hover {
-      background: #ffffff14;
-    }
-
-    .module-nav button.active {
-      color: var(--green);
-      background: var(--lime);
-      font-weight: bold;
-    }
+    .module-nav button:hover { background: rgb(255 255 255 / .08); }
+    .module-nav button.active { color: var(--ink); background: var(--mint); font-weight: 600; }
 
     .workspace-main {
       flex: 1;
       min-width: 0;
-      padding: 28px;
+      padding: 32px 36px;
     }
 
     .topbar,
@@ -670,15 +1461,21 @@
     .topbar {
       padding-bottom: 20px;
       border-bottom: 1px solid var(--border);
+      font-family: var(--font-display);
+      font-size: 20px;
+      color: var(--ink);
     }
+
+    .topbar .button { font-family: var(--font-body); }
 
     .notice {
       margin-block: 20px;
       padding: 12px 16px;
-      background: #fff2d7;
-      border-radius: 4px;
-      color: #785a25;
-      font-size: 12px;
+      background: #fff4dc;
+      border: 1px solid #f3e0b5;
+      border-radius: 12px;
+      color: #7a5b1f;
+      font-size: 13px;
     }
 
     .metrics {
@@ -690,120 +1487,91 @@
 
     .metric {
       padding: 22px;
-      background: white;
+      background: #fff;
       border: 1px solid var(--border);
-      border-radius: 4px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
     }
 
-    .metric span {
-      display: block;
-      color: var(--muted);
-      font-size: 12px;
-    }
+    .metric span { display: block; color: var(--muted); font-size: 12.5px; }
 
     .metric strong {
       display: block;
-      margin-top: 10px;
-      font-size: 30px;
-    }
-
-    .toolbar {
-      margin-block: 25px;
-    }
-
-    .toolbar h2 {
-      margin-bottom: 5px;
-      font-size: 28px;
-    }
-
-    .toolbar p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .tools {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    input,
-    select {
-      width: 100%;
-      padding: 11px;
-      border: 1px solid #cad7cd;
-      border-radius: 4px;
-      background: white;
+      margin-top: 8px;
+      font-family: var(--font-display);
+      font-size: 34px;
       color: var(--ink);
+    }
+
+    .toolbar { margin-block: 25px; }
+    .toolbar h2 { margin-bottom: 5px; font-size: 30px; }
+    .toolbar p { margin: 0; color: var(--muted); font-size: 13px; }
+    .tools { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .workspace input,
+    .workspace select,
+    dialog input,
+    dialog select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #cfdcd8;
+      border-radius: 12px;
+      background: #fff;
+      color: var(--text);
       font-size: 14px;
     }
 
-    .search {
-      width: 210px;
-    }
+    .workspace input:focus,
+    dialog input:focus,
+    dialog select:focus { outline: 2px solid var(--mint); border-color: var(--ink-2); }
+
+    .search { width: 230px; }
 
     .table-wrap {
       overflow-x: auto;
       border: 1px solid var(--border);
-      border-radius: 4px;
-      background: white;
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: var(--shadow-sm);
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      white-space: nowrap;
-    }
+    table { width: 100%; border-collapse: collapse; white-space: nowrap; }
 
-    th,
-    td {
+    th, td {
       padding: 14px 16px;
       text-align: left;
-      font-size: 13px;
-      border-bottom: 1px solid #e8eee6;
+      font-size: 13.5px;
+      border-bottom: 1px solid #edf2f0;
     }
 
     th {
-      background: #edf3e9;
-      font-size: 10px;
-      letter-spacing: 1px;
+      background: #f2f8f6;
+      color: var(--ink);
+      font-size: 10.5px;
+      letter-spacing: .1em;
       text-transform: uppercase;
     }
 
-    td .button {
-      padding: 6px 10px;
-      min-height: 32px;
-      font-size: 12px;
-    }
+    tbody tr:hover td { background: #f8fbfa; }
 
-    .empty {
-      padding: 25px;
-      color: var(--muted);
-    }
+    td .button { padding: 6px 12px; min-height: 32px; font-size: 12.5px; }
 
-    .profile-card {
-      margin-top: 16px;
-    }
+    .empty { padding: 25px; color: var(--muted); }
+    .profile-card { margin-top: 16px; }
+    .profile-card p { overflow-wrap: anywhere; white-space: normal; }
 
-    .profile-card p {
-      overflow-wrap: anywhere;
-      white-space: normal;
-    }
-
-    dialog {
+    #recordDialog {
       width: min(650px, calc(100% - 24px));
       max-height: 88vh;
       overflow-y: auto;
-      padding: 26px;
+      padding: 28px;
       border: 0;
-      border-radius: 6px;
-      color: var(--ink);
+      border-radius: 22px;
+      color: var(--text);
+      box-shadow: var(--shadow-lg);
     }
 
-    dialog::backdrop {
-      background: #173f3690;
-    }
+    #recordDialog::backdrop { background: rgb(14 58 56 / .55); backdrop-filter: blur(3px); }
 
     .dialog-header {
       display: flex;
@@ -813,293 +1581,173 @@
       margin-bottom: 20px;
     }
 
-    .dialog-header h2 {
-      font-size: 24px;
-      margin: 0;
-    }
+    .dialog-header h2 { font-size: 26px; margin: 0; }
 
-    .fields {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
+    .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 
     .fields label {
       display: grid;
       align-content: start;
       gap: 7px;
-      font-size: 12px;
-      font-weight: bold;
+      font-size: 12.5px;
+      font-weight: 600;
     }
 
-    .error {
-      color: #a43131;
-      font-size: 13px;
+    .error { color: #a43131; font-size: 13px; }
+
+    /* ---------- Responsive ---------- */
+
+    @media (max-width: 1100px) {
+      .main-nav > a:not(.button) { padding: 8px 10px; }
+      .nav-actions .button.demo-btn { display: none; }
+      .donate-grid { grid-template-columns: 1fr 1fr; }
+      .donate-grid .card:last-child { grid-column: 1 / -1; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
     }
 
-    /* RESPONSIVE LAYOUT */
+    @media (max-width: 960px) {
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
-    @media (max-width: 1050px) {
-      .main-nav {
-        gap: 13px;
-      }
-
-      .brand strong {
-        font-size: 17px;
-      }
-
-      .main-nav .button {
-        padding: 12px;
-      }
-    }
-
-    @media (max-width: 900px) {
-      .metrics {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 800px) {
-      .header-inner {
-        position: relative;
-      }
-
-      .menu-toggle {
-        display: block;
-      }
+      .header-inner { position: relative; }
+      .menu-toggle { display: grid; }
 
       .main-nav {
-        display: none;
         position: absolute;
-        top: 100%;
-        left: -20px;
-        right: -20px;
-        padding: 24px;
-        background: white;
-        border-bottom: 1px solid var(--border);
+        top: calc(100% + 10px);
+        left: 0;
+        right: 0;
+        display: flex;
         flex-direction: column;
         align-items: stretch;
+        gap: 4px;
+        padding: 14px;
+        border-radius: 24px;
+        background: #fff;
+        box-shadow: var(--shadow-lg);
+        font-size: 16px;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px) scale(.98);
+        transform-origin: top center;
+        transition: opacity .25s, transform .3s var(--ease), visibility .25s;
       }
 
-      .main-nav.is-open {
-        display: flex;
-      }
+      .main-nav.is-open { opacity: 1; visibility: visible; transform: none; }
+      .main-nav > a:not(.button) { padding: 12px 16px; }
+      .nav-actions { margin: 8px 0 0; flex-direction: column; }
+      .nav-actions .button.demo-btn { display: inline-flex; }
 
-      .hero,
+      .hero-grid,
       .about-grid,
-      .contact-panel {
-        grid-template-columns: 1fr;
-      }
+      .contact-grid { grid-template-columns: 1fr; }
 
-      .hero {
-        padding: 44px 28px;
-        gap: 32px;
-      }
+      .hero { padding-block: 40px 70px; }
+      .collage { max-width: 560px; width: 100%; margin-inline: auto; }
+      .about-visual { max-width: 460px; margin-inline: auto; }
+      .serve { grid-template-columns: repeat(3, 1fr); }
+      .steps { grid-template-columns: 1fr; }
 
-      .hero-picture img {
-        height: 320px;
-      }
+      .program-card:nth-child(n) { grid-column: span 3; }
 
-      .community-heading {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 16px;
-      }
-
-      .gallery {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .system-panel {
-        flex-direction: column;
-        align-items: flex-start;
-      }
+      .community-heading { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .system-panel { flex-direction: column; align-items: flex-start; }
+      .section { padding-block: 84px; }
     }
 
-    @media (max-width: 600px) {
-      .container {
-        width: calc(100% - 32px);
-      }
+    @media (max-width: 640px) {
+      .container { width: calc(100% - 28px); }
+      .brand strong { font-size: 16px; }
+      .brand small { font-size: 8.5px; }
+      .logo { width: 40px; height: 40px; }
 
-      .header-inner {
-        min-height: 80px;
-        gap: 10px;
-      }
+      .hero h1 { font-size: 44px; }
+      .hero-copy { font-size: 17px; }
+      .hero-meta { gap: 18px; }
+      .chip-2 { right: 0; }
+      .chip { font-size: 12px; padding: 10px 12px 10px 10px; }
 
-      .logo {
-        width: 44px;
-        height: 44px;
-      }
+      .mv-grid,
+      .donate-grid,
+      .form-grid,
+      .footer-grid { grid-template-columns: 1fr; }
+      .donate-grid .card:last-child { grid-column: auto; }
 
-      .brand strong {
-        font-size: 15px;
-      }
+      .serve { grid-template-columns: repeat(2, 1fr); }
+      .serve div:last-child { grid-column: 1 / -1; }
 
-      .brand small {
-        font-size: 8px;
-      }
+      .bento { grid-template-columns: 1fr; }
+      .program-card:nth-child(n) { grid-column: auto; padding: 28px; }
 
-      .main-nav {
-        left: -16px;
-        right: -16px;
-      }
+      .gallery { grid-template-columns: 1fr 1fr; grid-auto-rows: 140px; gap: 10px; }
+      .g1 { grid-column: span 2; grid-row: span 3; }
+      .g2 { grid-column: span 2; grid-row: span 2; }
+      .g3, .g4 { grid-column: span 1; grid-row: span 2; }
+      .gallery .caption { opacity: 1; transform: none; padding: 30px 12px 12px; font-size: 13px; }
+      .gallery .caption i { display: none; }
 
-      .hero {
-        margin-top: 16px;
-        padding: 35px 22px;
-      }
+      .about-badge { width: 120px; height: 120px; right: -6px; font-size: 14px; }
+      .program-section, .donation-section { margin-inline: 0; border-radius: 32px; }
+      .section { padding-block: 70px; }
+      .contact-form { padding: 28px 22px; }
+      .lb-prev, .lb-next { top: auto; bottom: 22px; transform: none; }
 
-      .hero h1 {
-        font-size: 42px;
-        letter-spacing: -1.7px;
-      }
+      .footer-inner { flex-direction: column; align-items: flex-start; gap: 10px; }
 
-      .hero-picture img {
-        height: 250px;
-      }
-
-      .mission-grid,
-      .program-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .mission-strip {
-        padding: 25px;
-      }
-
-      .section {
-        padding-block: 54px;
-      }
-
-      .card {
-        padding: 26px;
-      }
-
-      .gallery {
-        grid-template-columns: 1fr;
-      }
-
-      .gallery img {
-        height: 240px;
-      }
-
-      .contact-panel {
-        padding: 26px;
-      }
-
-      .footer-inner {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
-      }
-
-      .photo-dropdown summary {
-        padding: 20px;
-      }
-
-      .workspace {
-        flex-direction: column;
-      }
-
-      .sidebar {
-        width: 100%;
-        padding: 18px 16px;
-      }
-
-      .module-nav {
-        display: flex;
-        overflow-x: auto;
-      }
-
-      .module-nav button {
-        white-space: nowrap;
-        flex-shrink: 0;
-      }
-
-      .workspace-main {
-        padding: 20px 16px;
-      }
-
-      .metrics {
-        gap: 10px;
-      }
-
-      .metric {
-        padding: 16px;
-      }
-
-      .metric strong {
-        font-size: 26px;
-      }
-
-      .fields {
-        grid-template-columns: 1fr;
-      }
-
-      .tools,
-      .search {
-        width: 100%;
-      }
+      .workspace { flex-direction: column; }
+      .sidebar { width: 100%; padding: 18px 16px; }
+      .module-nav { display: flex; overflow-x: auto; }
+      .module-nav button { white-space: nowrap; flex-shrink: 0; }
+      .workspace-main { padding: 20px 16px; }
+      .metrics { gap: 10px; }
+      .metric { padding: 16px; }
+      .metric strong { font-size: 26px; }
+      .fields { grid-template-columns: 1fr; }
+      .tools, .search { width: 100%; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
       }
-
-      .program-card {
-        transition: none;
-      }
-
-      .program-card:hover {
-        transform: none;
-      }
+      .js .reveal { opacity: 1; transform: none; }
     }
   </style>
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 
 <body>
 
+<div class="progress" id="progress" aria-hidden="true"></div>
+
 <div id="publicSite">
   <a class="skip-link" href="#publicMain">Skip to content</a>
 
-  <header class="site-header">
+  <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="Konda YouthNet home">
-        <img
-          class="logo"
-          src="konda-1.jpeg"
-          alt="Konda YouthNet and Family Health logo"
-          width="60"
-          height="60"
-        >
-
+        <img class="logo" src="konda-1.jpeg" alt="Konda YouthNet and Family Health logo" width="46" height="46">
         <span>
           <strong>Konda YouthNet</strong>
           <small>AND FAMILY HEALTH</small>
         </span>
       </a>
 
-      <button
-        class="menu-toggle"
-        id="menuToggle"
-        type="button"
-        aria-controls="publicNav"
-        aria-expanded="false"
-      >
-        Menu
+      <button class="menu-toggle" id="menuToggle" type="button" aria-controls="publicNav" aria-expanded="false" aria-label="Open menu">
+        <span></span>
       </button>
 
       <nav class="main-nav" id="publicNav" aria-label="Main navigation">
         <a href="#about">About</a>
-        <a href="#services">Our Focus</a>
+        <a href="#services">Programs</a>
         <a href="#community">Community</a>
-        <a href="#donate">Donate</a>
         <a href="#contact">Contact</a>
-
-        <button class="button button-primary" type="button" data-demo>
-          Staff Demo ↗
-        </button>
+        <div class="nav-actions">
+          <button class="button button-outline demo-btn" type="button" data-demo>Staff Demo</button>
+          <a class="button button-primary" href="#donate">Donate <span class="arrow">→</span></a>
+        </div>
       </nav>
     </div>
   </header>
@@ -1107,436 +1755,414 @@
   <main id="publicMain">
 
     <!-- HERO -->
-
-    <section class="container hero" id="top">
-      <div>
-        <p class="eyebrow">Community-centered · Washington State</p>
-
-        <h1>
-          Healthier families.<br>
-          <span>Stronger communities.</span>
-        </h1>
-
-        <p class="hero-copy">
-          Konda YouthNet and Family Health brings a
-          community-driven approach to health access,
-          education and support for children, youth,
-          women, men and seniors.
-        </p>
-
-        <div class="actions">
-          <a class="button button-lime" href="#contact">
-            Connect With Us →
-          </a>
-
-          <a class="button button-outline" href="#services">
-            Explore Our Focus
-          </a>
-        </div>
+    <section class="hero" id="top">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="blob blob-1"></span>
+        <span class="blob blob-2"></span>
+        <span class="blob blob-3"></span>
       </div>
 
-      <div class="hero-picture">
-        <img
-          src="konda-2.jpeg"
-          alt="Community photo shared by Konda YouthNet and Family Health"
-          width="600"
-          height="400"
-          fetchpriority="high"
-        >
+      <div class="container hero-grid">
+        <div>
+          <p class="pill reveal-load"><b>Federal Way, WA</b> Accessible community healthcare for all</p>
 
-        <div class="hero-caption">
-          <strong>Building healthier communities, together.</strong>
+          <h1 class="reveal-load" style="--d:.08s">
+            Healthier families.<br>
+            <em>Stronger</em>
+            <span class="underline">communities.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C 70 4, 150 4, 296 12"/></svg></span>
+          </h1>
+
+          <p class="hero-copy reveal-load" style="--d:.16s">
+            Konda YouthNet and Family Health brings a community-driven approach to
+            health access, education and support for children, youth, women, men and seniors.
+          </p>
+
+          <div class="actions reveal-load" style="--d:.24s">
+            <a class="button button-primary" href="#contact">Connect With Us <span class="arrow">→</span></a>
+            <a class="button button-outline" href="#services">Explore Our Programs</a>
+          </div>
+
+          <div class="hero-meta reveal-load" style="--d:.32s">
+            <a href="tel:+12068251833">
+              <span class="icon-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+              <span><strong>(206) 825-1833</strong>Call our team</span>
+            </a>
+            <div>
+              <span class="icon-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+              <span><strong>Federal Way, WA</strong>Serving Washington State</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="collage reveal-load" style="--d:.2s">
+          <figure class="collage-main">
+            <img src="konda-4.jpeg" alt="A Konda volunteer performs a health check for a community member at an outreach event" width="1280" height="853" fetchpriority="high">
+          </figure>
+          <figure class="collage-side">
+            <img src="konda-3.jpeg" alt="Konda YouthNet team members at their community health table" width="1600" height="1200">
+          </figure>
+
+          <div class="chip chip-1">
+            <span class="icon-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg></span>
+            <span><strong>Community-centered</strong>care &amp; education</span>
+          </div>
+          <div class="chip chip-2">
+            <span class="icon-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
+            <span><strong>Every generation</strong>children to seniors</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- MISSION STRIP -->
-
-    <div class="container mission-strip">
-      <div class="mission-grid">
-        <div>
-          <strong>Community First</strong>
-          <span>Listening to people and understanding local needs.</span>
-        </div>
-
-        <div>
-          <strong>Care Across Generations</strong>
-          <span>Supporting children, youth, adults and seniors.</span>
-        </div>
-
-        <div>
-          <strong>Better Access</strong>
-          <span>Connecting families with information and support.</span>
-        </div>
+    <!-- MARQUEE -->
+    <div class="marquee" aria-label="Our values">
+      <div class="marquee-track" aria-hidden="true">
+        <span>Community first</span><span>Care across generations</span><span>Better access</span><span>Equity</span><span>Whole-person support</span><span>Cultural understanding</span>
+        <span>Community first</span><span>Care across generations</span><span>Better access</span><span>Equity</span><span>Whole-person support</span><span>Cultural understanding</span>
       </div>
     </div>
 
     <!-- ABOUT -->
-
     <section class="container section" id="about">
-      <div class="intro">
-        <p class="eyebrow">Who We Are</p>
-        <h2>Care and connection across generations.</h2>
-
-        <p>
-          Based in Washington State, Konda YouthNet and
-          Family Health focuses on the needs of underserved,
-          low-income and marginalized communities.
-          Our approach connects health education,
-          family support and pathways to appropriate care.
-        </p>
-      </div>
-
       <div class="about-grid">
-        <article class="card">
-          <span class="card-number">OUR MISSION</span>
-          <h3>Support wellbeing at every stage of life.</h3>
+        <div class="about-visual reveal">
+          <figure>
+            <img src="konda-2.jpeg" alt="Konda YouthNet staff provide health screenings to families at a community event" width="1200" height="1600" loading="lazy">
+          </figure>
+          <div class="about-badge" aria-hidden="true">
+            <svg viewBox="0 0 100 100"><defs><path id="circ" d="M50,50 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0"/></defs><text><textPath href="#circ">KONDA YOUTHNET · FAMILY HEALTH · </textPath></text></svg>
+            <span>Care for<br>all ages</span>
+          </div>
+        </div>
 
-          <p>
-            Develop holistic, multi-generational health programs
-            that address health disparities through prevention,
-            education, compassionate support and digital access.
-          </p>
-        </article>
+        <div>
+          <div class="reveal">
+            <p class="eyebrow">Who We Are</p>
+            <h2>Care and connection <em>across generations.</em></h2>
+            <p class="muted" style="font-size:18px">
+              Based in Washington State, Konda YouthNet and Family Health focuses on the needs of
+              underserved, low-income and marginalized communities. Our approach connects health
+              education, family support and pathways to appropriate care.
+            </p>
+          </div>
 
-        <article class="card">
-          <span class="card-number">OUR VISION</span>
-          <h3>Equitable, vibrant and healthy communities.</h3>
+          <div class="mv-grid">
+            <article class="card reveal" style="--d:.05s">
+              <span class="card-number">OUR MISSION</span>
+              <h3>Support wellbeing at every stage of life.</h3>
+              <p>Develop holistic, multi-generational health programs that address health disparities through prevention, education, compassionate support and digital access.</p>
+            </article>
+            <article class="card reveal" style="--d:.15s">
+              <span class="card-number">OUR VISION</span>
+              <h3>Equitable, vibrant and healthy communities.</h3>
+              <p>A Washington State where access to healthcare is a foundation for everyone’s wellbeing and where barriers to care are reduced for future generations.</p>
+            </article>
+          </div>
 
-          <p>
-            A Washington State where access to healthcare is
-            a foundation for everyone’s wellbeing and where
-            barriers to care are reduced for future generations.
-          </p>
-        </article>
+          <div class="values reveal" aria-label="Organization values">
+            <span>Equity</span>
+            <span>Whole-person support</span>
+            <span>Community trust</span>
+            <span>Cultural understanding</span>
+            <span>Collaboration</span>
+          </div>
+        </div>
       </div>
 
-      <div class="values" aria-label="Organization values">
-        <span>Equity</span>
-        <span>Whole-person support</span>
-        <span>Community trust</span>
-        <span>Cultural understanding</span>
-        <span>Collaboration</span>
+      <div class="serve" aria-label="Who we serve">
+        <div class="reveal" style="--d:0s">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M8 21v-3.5a4 4 0 0 1 8 0V21"/><path d="M9.5 6.5c1-1.2 4-1.2 5 0"/></svg>
+          <strong>Children</strong><small>Healthy starts</small>
+        </div>
+        <div class="reveal" style="--d:.06s">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M12 9v7M8 12h8M9 21l3-5 3 5"/></svg>
+          <strong>Youth</strong><small>Thriving futures</small>
+        </div>
+        <div class="reveal" style="--d:.12s">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M12 9l-4 8h8l-4-8zM10 17v4M14 17v4"/></svg>
+          <strong>Women</strong><small>Maternal &amp; family</small>
+        </div>
+        <div class="reveal" style="--d:.18s">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M9 21v-7H7.5v-3a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v3H15v7"/></svg>
+          <strong>Men</strong><small>Men’s wellbeing</small>
+        </div>
+        <div class="reveal" style="--d:.24s">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="5.5" r="2.5"/><path d="M9 21l1.5-7L8 11l2-3h3l2 4h2M17 12v9"/></svg>
+          <strong>Seniors</strong><small>Older adults</small>
+        </div>
       </div>
     </section>
 
     <!-- PROGRAMS -->
-
     <section class="program-section section" id="services">
       <div class="container">
-        <div class="intro">
+        <div class="intro center reveal">
           <p class="eyebrow">Our Program Focus</p>
-          <h2>Support built around community needs.</h2>
-
-          <p>
-            Contact our team to learn about current programs,
-            availability and referral options.
-          </p>
+          <h2>Support built around <em>community needs.</em></h2>
+          <p>Contact our team to learn about current programs, availability and referral options.</p>
         </div>
 
-        <div class="program-grid">
-          <article class="card program-card">
-            <span class="card-number">01 / MATERNAL & CHILD HEALTH</span>
+        <div class="bento">
+          <article class="program-card featured reveal">
+            <span class="program-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/><circle cx="12" cy="11.5" r="1.8"/></svg></span>
+            <span class="card-number">01 / MATERNAL &amp; CHILD HEALTH</span>
             <h3>Supporting parents and children.</h3>
-
-            <p>
-              A focus on prenatal and postnatal wellbeing,
-              caregiver education, child development,
-              prevention and connections to appropriate support.
-            </p>
-
-            <a class="program-link" href="#contact">
-              Ask About This Program ↗
-            </a>
+            <p>A focus on prenatal and postnatal wellbeing, caregiver education, child development, prevention and connections to appropriate support.</p>
+            <a class="program-link" href="#contact" data-topic="Maternal & Child Health">Ask about this program <span>↗</span></a>
           </article>
 
-          <article class="card program-card">
+          <article class="program-card reveal" style="--d:.08s">
+            <span class="program-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 5 5.6.8-4 3.9.9 5.5L12 14.6 7.1 17.2l.9-5.5-4-3.9 5.6-.8z"/><path d="M8 21h8"/></svg></span>
             <span class="card-number">02 / YOUTH-FRIENDLY SUPPORT</span>
             <h3>Helping young people thrive.</h3>
-
-            <p>
-              Youth-focused health education, prevention,
-              wellbeing and community engagement, with
-              attention to privacy, trust and cultural understanding.
-            </p>
-
-            <a class="program-link" href="#contact">
-              Ask About This Program ↗
-            </a>
+            <p>Youth-focused health education, prevention, wellbeing and community engagement, with attention to privacy, trust and cultural understanding.</p>
+            <a class="program-link" href="#contact" data-topic="Youth-Friendly Support">Ask about this program <span>↗</span></a>
           </article>
 
-          <article class="card program-card">
-            <span class="card-number">03 / TELEHEALTH & DIGITAL ACCESS</span>
+          <article class="program-card reveal">
+            <span class="program-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="15" height="11" rx="2"/><path d="M17 8l5-3v9l-5-3M7 19h5M9.5 15v4"/></svg></span>
+            <span class="card-number">03 / TELEHEALTH &amp; DIGITAL ACCESS</span>
             <h3>Connecting people beyond distance.</h3>
-
-            <p>
-              A focus on virtual-care access and digital literacy
-              to help communities navigate technology and
-              connect with health resources.
-            </p>
-
-            <a class="program-link" href="#contact">
-              Ask About This Program ↗
-            </a>
+            <p>A focus on virtual-care access and digital literacy to help communities navigate technology and connect with health resources.</p>
+            <a class="program-link" href="#contact" data-topic="Telehealth & Digital Access">Ask about this program <span>↗</span></a>
           </article>
 
-          <article class="card program-card">
-            <span class="card-number">04 / SOCIAL NEEDS & FAMILY SUPPORT</span>
+          <article class="program-card reveal" style="--d:.08s">
+            <span class="program-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>
+            <span class="card-number">04 / SOCIAL NEEDS &amp; FAMILY SUPPORT</span>
             <h3>Seeing the whole person.</h3>
-
-            <p>
-              Community outreach, support navigation and
-              referrals that consider social needs,
-              men’s wellbeing and the needs of older adults.
-            </p>
-
-            <a class="program-link" href="#contact">
-              Ask About This Program ↗
-            </a>
+            <p>Community outreach, support navigation and referrals that consider social needs, men’s wellbeing and the needs of older adults.</p>
+            <a class="program-link" href="#contact" data-topic="Social Needs & Family Support">Ask about this program <span>↗</span></a>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="container section">
+      <div class="intro reveal">
+        <p class="eyebrow">Getting Started</p>
+        <h2>Reaching support is <em>simple.</em></h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <h3>Reach out</h3>
+          <p>Call, email or send a message through the form below — whatever is easiest for you or your family.</p>
+        </div>
+        <div class="step reveal" style="--d:.08s">
+          <h3>We listen</h3>
+          <p>Our team takes time to understand your needs, your situation and what matters most to you.</p>
+        </div>
+        <div class="step reveal" style="--d:.16s">
+          <h3>Get connected</h3>
+          <p>We help you find the right program, education or referral so you can access appropriate care.</p>
         </div>
       </div>
     </section>
 
     <!-- COMMUNITY GALLERY -->
-
-    <section class="container section" id="community">
+    <section class="container section" id="community" style="padding-top:0">
       <div class="community-heading">
-        <div>
+        <div class="intro reveal">
           <p class="eyebrow">Our Community in Action</p>
-          <h2>Connection starts with people.</h2>
+          <h2>Connection starts <em>with people.</em></h2>
         </div>
-
-        <p class="community-description">
-          Explore moments shared by Konda YouthNet
-          and Family Health.
-        </p>
+        <p class="community-description reveal">Moments shared by Konda YouthNet and Family Health. Select any photo to view it full size.</p>
       </div>
 
-      <details class="photo-dropdown" open>
-        <summary>
-          <span class="dropdown-label">
-            <strong>View Community Photos</strong>
-            <small>Click any photo to open the full image.</small>
-          </span>
-
-          <span class="dropdown-arrow" aria-hidden="true">⌄</span>
-        </summary>
-
-        <div class="gallery">
-          <figure>
-            <a
-              href="konda-2.jpeg"
-              target="_blank"
-              rel="noopener"
-              aria-label="Open community photo 1 in a new tab"
-            >
-              <img
-                src="konda-2.jpeg"
-                alt="Konda community photo 1"
-                width="400"
-                height="300"
-                loading="lazy"
-              >
-              <span class="photo-overlay">View Full Photo ↗</span>
-            </a>
-
-            <figcaption>Community moments</figcaption>
-          </figure>
-
-          <figure>
-            <a
-              href="konda-3.jpeg"
-              target="_blank"
-              rel="noopener"
-              aria-label="Open community photo 2 in a new tab"
-            >
-              <img
-                src="konda-3.jpeg"
-                alt="Konda community photo 2"
-                width="400"
-                height="300"
-                loading="lazy"
-              >
-              <span class="photo-overlay">View Full Photo ↗</span>
-            </a>
-
-            <figcaption>Connecting together</figcaption>
-          </figure>
-
-          <figure>
-            <a
-              href="konda-4.jpeg"
-              target="_blank"
-              rel="noopener"
-              aria-label="Open community photo 3 in a new tab"
-            >
-              <img
-                src="konda-4.jpeg"
-                alt="Konda community photo 3"
-                width="400"
-                height="300"
-                loading="lazy"
-              >
-              <span class="photo-overlay">View Full Photo ↗</span>
-            </a>
-
-            <figcaption>Shared experiences</figcaption>
-          </figure>
-
-          <figure>
-            <a
-              href="konda-5.jpeg"
-              target="_blank"
-              rel="noopener"
-              aria-label="Open community photo 4 in a new tab"
-            >
-              <img
-                src="konda-5.jpeg"
-                alt="Konda community photo 4"
-                width="400"
-                height="300"
-                loading="lazy"
-              >
-              <span class="photo-overlay">View Full Photo ↗</span>
-            </a>
-
-            <figcaption>Growing together</figcaption>
-          </figure>
-        </div>
-      </details>
+      <div class="gallery" id="gallery">
+        <button type="button" class="g1 reveal" data-index="0">
+          <img src="konda-2.jpeg" alt="Families receive health screenings at a Konda community event" width="1200" height="1600" loading="lazy">
+          <span class="caption">Community moments <i>⤢</i></span>
+        </button>
+        <button type="button" class="g2 reveal" style="--d:.06s" data-index="1">
+          <img src="konda-3.jpeg" alt="Konda team members welcome visitors at their health table" width="1600" height="1200" loading="lazy">
+          <span class="caption">Connecting together <i>⤢</i></span>
+        </button>
+        <button type="button" class="g3 reveal" style="--d:.12s" data-index="2">
+          <img src="konda-5.jpeg" alt="A Konda volunteer staffs the outreach table beside the organization’s banner" width="1164" height="1600" loading="lazy">
+          <span class="caption">Growing together <i>⤢</i></span>
+        </button>
+        <button type="button" class="g4 reveal" style="--d:.18s" data-index="3">
+          <img src="konda-4.jpeg" alt="A community member receives a health check from a Konda volunteer" width="1280" height="853" loading="lazy">
+          <span class="caption">Shared experiences <i>⤢</i></span>
+        </button>
+      </div>
     </section>
 
     <!-- DONATIONS -->
-
     <section class="donation-section section" id="donate">
       <div class="container">
-        <div class="intro">
+        <div class="intro reveal">
           <p class="eyebrow">Support Our Community</p>
-          <h2>Help build healthier futures.</h2>
-
-          <p>
-            Support Konda YouthNet and Family Health’s mission
-            to connect children, youth and families with health
-            education, community support and opportunities
-            for wellbeing.
-          </p>
+          <h2>Help build <em style="color:var(--mint)">healthier futures.</em></h2>
+          <p>Support Konda YouthNet and Family Health’s mission to connect children, youth and families with health education, community support and opportunities for wellbeing.</p>
         </div>
 
-        <div class="program-grid">
-          <article class="card">
+        <div class="donate-grid">
+          <article class="card reveal">
+            <span class="program-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg></span>
             <span class="card-number">GIVE SUPPORT</span>
             <h3>Make a donation.</h3>
-
-            <p>
-              Contact our team to discuss a financial contribution
-              and learn about available donation methods.
-            </p>
-
-            <a
-              class="button button-lime"
-              href="mailto:info@kondayouthnetandfamilyhealth.com?subject=Donation%20Inquiry"
-            >
-              Ask About Donating →
-            </a>
+            <p>Contact our team to discuss a financial contribution and learn about available donation methods.</p>
+            <a class="button button-mint" href="mailto:info@kondayouthnetandfamilyhealth.com?subject=Donation%20Inquiry">Ask About Donating <span class="arrow">→</span></a>
           </article>
 
-          <article class="card">
+          <article class="card reveal" style="--d:.08s">
+            <span class="program-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span>
+            <span class="card-number">VOLUNTEER</span>
+            <h3>Give your time.</h3>
+            <p>Ask about volunteering at community events and outreach that align with the organization’s current needs.</p>
+            <a class="button button-ghost-light" href="mailto:info@kondayouthnetandfamilyhealth.com?subject=Volunteer%20Inquiry">Become a Volunteer <span class="arrow">→</span></a>
+          </article>
+
+          <article class="card reveal" style="--d:.16s">
+            <span class="program-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 17l-2 2a2.8 2.8 0 0 1-4-4l4-4a2.8 2.8 0 0 1 4 0"/><path d="M13 7l2-2a2.8 2.8 0 0 1 4 4l-4 4a2.8 2.8 0 0 1-4 0"/></svg></span>
             <span class="card-number">PARTNER WITH US</span>
-            <h3>Give resources or your time.</h3>
-
-            <p>
-              Ask about volunteering, in-kind contributions
-              or community partnerships that align with
-              the organization’s current needs.
-            </p>
-
-            <a
-              class="button button-lime"
-              href="mailto:info@kondayouthnetandfamilyhealth.com?subject=Community%20Support%20Inquiry"
-            >
-              Explore Ways to Help →
-            </a>
+            <h3>Share resources.</h3>
+            <p>Explore in-kind contributions or community partnerships that help more families access care.</p>
+            <a class="button button-ghost-light" href="mailto:info@kondayouthnetandfamilyhealth.com?subject=Community%20Support%20Inquiry">Explore Partnerships <span class="arrow">→</span></a>
           </article>
         </div>
       </div>
     </section>
 
     <!-- CONTACT -->
-
     <section class="container section" id="contact">
-      <div class="contact-panel">
-        <div>
-          <p class="eyebrow">Get in Touch</p>
-          <h2>Let’s connect.</h2>
-
-          <p>
-            Contact Konda YouthNet and Family Health to ask
-            about programs, community partnerships,
-            volunteering and support opportunities.
-          </p>
-
-          <a
-            class="button"
-            href="mailto:info@kondayouthnetandfamilyhealth.com"
-          >
-            Email Our Team →
-          </a>
-        </div>
-
-        <div class="contact-details">
-          <p>
-            <strong>Phone</strong><br>
-            <a href="tel:+12068251833">(206) 825-1833</a>
-          </p>
-
-          <p>
-            <strong>Email</strong><br>
-            <a href="mailto:info@kondayouthnetandfamilyhealth.com">
-              info@kondayouthnetandfamilyhealth.com
-            </a>
-          </p>
-
-          <strong>Location</strong>
-
-          <address>
-            930 S 336th Street<br>
-            Suite G RM 3<br>
-            Federal Way, WA 98003
-          </address>
-        </div>
+      <div class="intro reveal">
+        <p class="eyebrow">Get in Touch</p>
+        <h2>Let’s <em>connect.</em></h2>
+        <p>Contact Konda YouthNet and Family Health to ask about programs, community partnerships, volunteering and support opportunities.</p>
       </div>
 
-      <div class="card system-panel">
-        <div>
-          <h3>Client & Program Management</h3>
-
-          <p>
-            Explore a fictional demonstration of participant,
-            family, program, referral, volunteer and finance tracking.
-          </p>
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <a class="contact-item" href="tel:+12068251833">
+            <span class="icon-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+            <span><strong>Phone</strong>(206) 825-1833</span>
+          </a>
+          <a class="contact-item" href="mailto:info@kondayouthnetandfamilyhealth.com">
+            <span class="icon-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></span>
+            <span><strong>Email</strong>info@kondayouthnetandfamilyhealth.com</span>
+          </a>
+          <div class="contact-item">
+            <span class="icon-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <div>
+              <strong>Location</strong>
+              <address>930 S 336th Street, Suite G RM 3<br>Federal Way, WA 98003</address>
+            </div>
+          </div>
+          <div class="map">
+            <iframe title="Map showing 930 S 336th Street, Federal Way, WA" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              src="https://maps.google.com/maps?q=930%20S%20336th%20Street%2C%20Federal%20Way%2C%20WA%2098003&amp;z=15&amp;output=embed"></iframe>
+          </div>
         </div>
 
-        <button class="button button-primary" type="button" data-demo>
-          Explore Staff Demo →
-        </button>
+        <form class="contact-form reveal" id="contactForm" style="--d:.1s" novalidate>
+          <h3>Send us a message</h3>
+          <p>Fill this in and we’ll open an email to our team with your message ready to send.</p>
+
+          <div class="form-grid">
+            <div class="float-field">
+              <input id="cfName" name="name" type="text" placeholder=" " autocomplete="name" required>
+              <label for="cfName">Your name</label>
+            </div>
+            <div class="float-field">
+              <input id="cfEmail" name="email" type="email" placeholder=" " autocomplete="email" required>
+              <label for="cfEmail">Email address</label>
+            </div>
+            <div class="float-field full">
+              <select id="cfTopic" name="topic">
+                <option>General question</option>
+                <option>Maternal &amp; Child Health</option>
+                <option>Youth-Friendly Support</option>
+                <option>Telehealth &amp; Digital Access</option>
+                <option>Social Needs &amp; Family Support</option>
+                <option>Donating</option>
+                <option>Volunteering</option>
+                <option>Partnership</option>
+              </select>
+              <label for="cfTopic">I’m asking about</label>
+            </div>
+            <div class="float-field full">
+              <textarea id="cfMessage" name="message" placeholder=" " required></textarea>
+              <label for="cfMessage">How can we help?</label>
+            </div>
+          </div>
+
+          <div class="form-foot">
+            <small>Please don’t include private medical details. This website does not provide medical diagnosis.</small>
+            <button class="button button-mint" type="submit">Send Message <span class="arrow">→</span></button>
+          </div>
+          <p class="form-status" id="formStatus" role="status"></p>
+        </form>
+      </div>
+
+      <div class="system-panel reveal">
+        <div>
+          <h3>Client &amp; Program Management</h3>
+          <p class="muted" style="margin:0">Explore a fictional demonstration of participant, family, program, referral, volunteer and finance tracking.</p>
+        </div>
+        <button class="button button-primary" type="button" data-demo>Explore Staff Demo <span class="arrow">→</span></button>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>
-        © <span id="year">2026</span>
-        Konda YouthNet and Family Health
-      </span>
-
-      <span>
-        For information about care, contact the team.
-        This website does not provide medical diagnosis.
-      </span>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top">
+            <img class="logo" src="konda-1.jpeg" alt="" width="46" height="46">
+            <span><strong>Konda YouthNet</strong><small>AND FAMILY HEALTH</small></span>
+          </a>
+          <p>Accessible community healthcare for all — supporting families across Washington State.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#about">About us</a></li>
+            <li><a href="#services">Programs</a></li>
+            <li><a href="#community">Community</a></li>
+            <li><a href="#donate">Donate</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Programs</h4>
+          <ul>
+            <li><a href="#services">Maternal &amp; Child Health</a></li>
+            <li><a href="#services">Youth-Friendly Support</a></li>
+            <li><a href="#services">Telehealth &amp; Digital Access</a></li>
+            <li><a href="#services">Family Support</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+12068251833">(206) 825-1833</a></li>
+            <li><a href="mailto:info@kondayouthnetandfamilyhealth.com" style="overflow-wrap:anywhere">info@kondayouthnetandfamilyhealth.com</a></li>
+            <li>930 S 336th Street, Suite G RM 3<br>Federal Way, WA 98003</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-inner">
+        <span>© <span id="year">2026</span> Konda YouthNet and Family Health</span>
+        <span>For information about care, contact the team. This website does not provide medical diagnosis.</span>
+      </div>
     </div>
   </footer>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Back to top">↑</button>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+    <button class="lb-btn lb-close" type="button" data-lb="close" aria-label="Close photo">✕</button>
+    <button class="lb-btn lb-prev" type="button" data-lb="prev" aria-label="Previous photo">←</button>
+    <figure>
+      <img id="lbImg" src="" alt="">
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+    <button class="lb-btn lb-next" type="button" data-lb="next" aria-label="Next photo">→</button>
+  </dialog>
 </div>
 
 <!-- STAFF DEMO -->
@@ -1634,38 +2260,206 @@
 
 /* PUBLIC WEBSITE */
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+document.getElementById("year").textContent = new Date().getFullYear();
 
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Mobile menu */
 const menuToggle = document.getElementById("menuToggle");
 const publicNav = document.getElementById("publicNav");
 
 function closeMenu() {
   publicNav.classList.remove("is-open");
   menuToggle.setAttribute("aria-expanded", "false");
-  menuToggle.textContent = "Menu";
+  menuToggle.setAttribute("aria-label", "Open menu");
 }
 
 menuToggle.addEventListener("click", () => {
   const open = publicNav.classList.toggle("is-open");
-
   menuToggle.setAttribute("aria-expanded", String(open));
-  menuToggle.textContent = open ? "Close" : "Menu";
+  menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
 });
 
 publicNav.querySelectorAll("a, button").forEach(item => {
   item.addEventListener("click", closeMenu);
 });
 
+document.addEventListener("click", event => {
+  if (publicNav.classList.contains("is-open") &&
+      !publicNav.contains(event.target) &&
+      !menuToggle.contains(event.target)) {
+    closeMenu();
+  }
+});
+
 document.addEventListener("keydown", event => {
-  if (
-    event.key === "Escape" &&
-    publicNav.classList.contains("is-open")
-  ) {
+  if (event.key === "Escape" && publicNav.classList.contains("is-open")) {
     closeMenu();
     menuToggle.focus();
   }
 });
+
+/* Header state, scroll progress, back-to-top */
+const siteHeader = document.getElementById("siteHeader");
+const progressBar = document.getElementById("progress");
+const toTop = document.getElementById("toTop");
+let ticking = false;
+
+function onScroll() {
+  const y = window.scrollY;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  siteHeader.classList.toggle("is-scrolled", y > 20);
+  toTop.classList.toggle("show", y > 700);
+  progressBar.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`;
+  ticking = false;
+}
+
+window.addEventListener("scroll", () => {
+  if (!ticking) {
+    window.requestAnimationFrame(onScroll);
+    ticking = true;
+  }
+}, { passive: true });
+onScroll();
+
+toTop.addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+});
+
+/* Reveal on scroll */
+const revealItems = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window && !reduceMotion) {
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+
+  revealItems.forEach(item => revealObserver.observe(item));
+} else {
+  revealItems.forEach(item => item.classList.add("in"));
+}
+
+/* Active nav link */
+const navLinks = [...publicNav.querySelectorAll('a[href^="#"]:not(.button)')];
+const sectionMap = navLinks
+  .map(link => [link, document.querySelector(link.getAttribute("href"))])
+  .filter(([, section]) => section);
+
+if ("IntersectionObserver" in window) {
+  const navObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        sectionMap.forEach(([link, section]) => {
+          link.classList.toggle("is-active", section === entry.target);
+        });
+      }
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+
+  sectionMap.forEach(([, section]) => navObserver.observe(section));
+}
+
+/* Spotlight on program cards */
+document.querySelectorAll(".program-card").forEach(card => {
+  card.addEventListener("pointermove", event => {
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+    card.style.setProperty("--my", `${event.clientY - rect.top}px`);
+  });
+});
+
+/* "Ask about this program" pre-selects the topic */
+const topicSelect = document.getElementById("cfTopic");
+
+document.querySelectorAll("[data-topic]").forEach(link => {
+  link.addEventListener("click", () => {
+    const wanted = link.dataset.topic;
+    const option = [...topicSelect.options].find(o => o.text === wanted);
+    if (option) topicSelect.value = option.value;
+  });
+});
+
+/* Contact form → prepared email */
+const contactForm = document.getElementById("contactForm");
+const formStatus = document.getElementById("formStatus");
+
+contactForm.addEventListener("submit", event => {
+  event.preventDefault();
+  const data = new FormData(contactForm);
+  const name = String(data.get("name") || "").trim();
+  const email = String(data.get("email") || "").trim();
+  const topic = String(data.get("topic") || "General question");
+  const message = String(data.get("message") || "").trim();
+
+  if (!name || !email || !message) {
+    formStatus.textContent = "Please add your name, email and a short message.";
+    contactForm.querySelector(!name ? "#cfName" : !email ? "#cfEmail" : "#cfMessage").focus();
+    return;
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    formStatus.textContent = "Please check your email address.";
+    contactForm.querySelector("#cfEmail").focus();
+    return;
+  }
+
+  const subject = encodeURIComponent(`Website inquiry: ${topic}`);
+  const body = encodeURIComponent(`${message}\n\n— ${name}\n${email}`);
+  window.location.href =
+    `mailto:info@kondayouthnetandfamilyhealth.com?subject=${subject}&body=${body}`;
+  formStatus.textContent = "Opening your email app… If nothing happens, email info@kondayouthnetandfamilyhealth.com directly.";
+});
+
+/* Gallery lightbox */
+const lightbox = document.getElementById("lightbox");
+const lbImg = document.getElementById("lbImg");
+const lbCap = document.getElementById("lbCap");
+const galleryButtons = [...document.querySelectorAll("#gallery button")];
+let lbIndex = 0;
+let lbReturnFocus = null;
+
+function showPhoto(index) {
+  lbIndex = (index + galleryButtons.length) % galleryButtons.length;
+  const button = galleryButtons[lbIndex];
+  const img = button.querySelector("img");
+  lbImg.src = img.getAttribute("src");
+  lbImg.alt = img.alt;
+  lbCap.textContent = `${button.querySelector(".caption").firstChild.textContent.trim()} · ${lbIndex + 1} of ${galleryButtons.length}`;
+}
+
+galleryButtons.forEach((button, index) => {
+  button.addEventListener("click", () => {
+    lbReturnFocus = button;
+    showPhoto(index);
+    if (typeof lightbox.showModal === "function") {
+      lightbox.showModal();
+    } else {
+      window.open(button.querySelector("img").src, "_blank", "noopener");
+    }
+  });
+});
+
+lightbox.addEventListener("click", event => {
+  const action = event.target.closest("[data-lb]")?.dataset.lb;
+  if (action === "close" || event.target === lightbox) lightbox.close();
+  if (action === "prev") showPhoto(lbIndex - 1);
+  if (action === "next") showPhoto(lbIndex + 1);
+});
+
+lightbox.addEventListener("keydown", event => {
+  if (event.key === "ArrowLeft") showPhoto(lbIndex - 1);
+  if (event.key === "ArrowRight") showPhoto(lbIndex + 1);
+});
+
+lightbox.addEventListener("close", () => {
+  if (lbReturnFocus) lbReturnFocus.focus();
+});
+
 
 /* STAFF DEMO FIELD DEFINITIONS */
 
