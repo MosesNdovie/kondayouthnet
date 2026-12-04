@@ -773,7 +773,7 @@
       margin-top: 70px;
     }
 
-    .serve div {
+    .serve a {
       padding: 24px 18px;
       border-radius: var(--radius);
       background: var(--mint-soft);
@@ -781,8 +781,14 @@
       transition: transform .3s var(--ease), background-color .3s;
     }
 
-    .serve div:hover { transform: translateY(-4px); background: var(--mint); }
+    .serve a:hover { transform: translateY(-4px); background: var(--mint); }
 
+    .serve a { display: block; color: inherit; }
+    .serve a:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; }
+    .serve small::after { content: "\2192"; display: inline-block; margin-left: 5px; transition: transform .25s var(--ease); }
+    .serve a:hover small::after { transform: translateX(3px); }
+    .program-card:target { animation: targetPulse 1.6s var(--ease) 1; }
+    @keyframes targetPulse { 0%,100% { box-shadow: var(--pop); } 30%,60% { box-shadow: 0 0 0 6px var(--sun), 10px 10px 0 var(--ink); } }
     .serve svg { width: 30px; height: 30px; margin: 0 auto 10px; color: var(--ink); }
     .serve strong { display: block; color: var(--ink); font-size: 15.5px; }
     .serve small { color: var(--muted); font-size: 13px; }
@@ -1673,7 +1679,7 @@
       .donate-grid .card:last-child { grid-column: auto; }
 
       .serve { grid-template-columns: repeat(2, 1fr); }
-      .serve div:last-child { grid-column: 1 / -1; }
+      .serve a:last-child { grid-column: 1 / -1; }
 
       .bento { grid-template-columns: 1fr; }
       .program-card:nth-child(n) { grid-column: auto; padding: 28px; }
@@ -1926,13 +1932,13 @@
       box-shadow: 5px 5px 0 var(--ink);
     }
 
-    .serve div { border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
-    .serve div:nth-child(1) { background: var(--sun); }
-    .serve div:nth-child(2) { background: var(--mint); }
-    .serve div:nth-child(3) { background: var(--rose-soft); }
-    .serve div:nth-child(4) { background: #e3dcff; }
-    .serve div:nth-child(5) { background: var(--sun-soft); }
-    .serve div:hover { transform: translate(-3px, -3px) rotate(-1.5deg); box-shadow: 7px 7px 0 var(--ink); background: #fff; }
+    .serve a { border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+    .serve a:nth-child(1) { background: var(--sun); }
+    .serve a:nth-child(2) { background: var(--mint); }
+    .serve a:nth-child(3) { background: var(--rose-soft); }
+    .serve a:nth-child(4) { background: #e3dcff; }
+    .serve a:nth-child(5) { background: var(--sun-soft); }
+    .serve a:hover { transform: translate(-3px, -3px) rotate(-1.5deg); box-shadow: 7px 7px 0 var(--ink); background: #fff; }
     .serve strong { font-family: var(--font-display); font-weight: 700; font-size: 14px; }
 
     /* Programs */
@@ -2410,26 +2416,26 @@
       </div>
 
       <div class="serve" aria-label="Who we serve">
-        <div class="reveal" style="--d:0s">
+        <a href="#prog-maternal" class="reveal" style="--d:0s" aria-label="Children: see our Maternal &amp; Child Health program">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M8 21v-3.5a4 4 0 0 1 8 0V21"/><path d="M9.5 6.5c1-1.2 4-1.2 5 0"/></svg>
           <strong>Children</strong><small>Healthy starts</small>
-        </div>
-        <div class="reveal" style="--d:.06s">
+        </a>
+        <a href="#prog-youth" class="reveal" style="--d:.06s" aria-label="Youth: see our Youth-Friendly Support program">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M12 9v7M8 12h8M9 21l3-5 3 5"/></svg>
           <strong>Youth</strong><small>Thriving futures</small>
-        </div>
-        <div class="reveal" style="--d:.12s">
+        </a>
+        <a href="#prog-maternal" class="reveal" style="--d:.12s" aria-label="Women: see our Maternal &amp; Child Health program">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M12 9l-4 8h8l-4-8zM10 17v4M14 17v4"/></svg>
           <strong>Women</strong><small>Maternal &amp; family</small>
-        </div>
-        <div class="reveal" style="--d:.18s">
+        </a>
+        <a href="#prog-family" class="reveal" style="--d:.18s" aria-label="Men: see our Social Needs &amp; Family Support program">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M9 21v-7H7.5v-3a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v3H15v7"/></svg>
           <strong>Men</strong><small>Men’s wellbeing</small>
-        </div>
-        <div class="reveal" style="--d:.24s">
+        </a>
+        <a href="#prog-family" class="reveal" style="--d:.24s" aria-label="Seniors: see our Social Needs &amp; Family Support program">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="5.5" r="2.5"/><path d="M9 21l1.5-7L8 11l2-3h3l2 4h2M17 12v9"/></svg>
           <strong>Seniors</strong><small>Older adults</small>
-        </div>
+        </a>
       </div>
     </section>
 
@@ -2443,7 +2449,7 @@
         </div>
 
         <div class="bento">
-          <article class="program-card featured reveal">
+          <article id="prog-maternal" class="program-card featured reveal">
             <span class="program-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/><circle cx="12" cy="11.5" r="1.8"/></svg></span>
             <span class="card-number">01 / MATERNAL &amp; CHILD HEALTH</span>
             <h3>Supporting parents and children.</h3>
@@ -2451,7 +2457,7 @@
             <a class="program-link" href="#contact" data-topic="Maternal & Child Health">Ask about this program <span>↗</span></a>
           </article>
 
-          <article class="program-card reveal" style="--d:.08s">
+          <article id="prog-youth" class="program-card reveal" style="--d:.08s">
             <span class="program-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 5 5.6.8-4 3.9.9 5.5L12 14.6 7.1 17.2l.9-5.5-4-3.9 5.6-.8z"/><path d="M8 21h8"/></svg></span>
             <span class="card-number">02 / YOUTH-FRIENDLY SUPPORT</span>
             <h3>Helping young people thrive.</h3>
@@ -2459,7 +2465,7 @@
             <a class="program-link" href="#contact" data-topic="Youth-Friendly Support">Ask about this program <span>↗</span></a>
           </article>
 
-          <article class="program-card reveal">
+          <article id="prog-digital" class="program-card reveal">
             <span class="program-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="15" height="11" rx="2"/><path d="M17 8l5-3v9l-5-3M7 19h5M9.5 15v4"/></svg></span>
             <span class="card-number">03 / TELEHEALTH &amp; DIGITAL ACCESS</span>
             <h3>Connecting people beyond distance.</h3>
@@ -2467,7 +2473,7 @@
             <a class="program-link" href="#contact" data-topic="Telehealth & Digital Access">Ask about this program <span>↗</span></a>
           </article>
 
-          <article class="program-card reveal" style="--d:.08s">
+          <article id="prog-family" class="program-card reveal" style="--d:.08s">
             <span class="program-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>
             <span class="card-number">04 / SOCIAL NEEDS &amp; FAMILY SUPPORT</span>
             <h3>Seeing the whole person.</h3>
